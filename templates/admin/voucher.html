@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Kelola Voucher{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1 class="h5 mb-3">Kelola Voucher</h1>
+
+  <div class="card mb-3 p-3">
+    <form method="post">
+      {% csrf_token %}
+      <div class="row g-2">
+        <div class="col-md-3"><input type="text" name="kode_voucher" class="form-control" placeholder="Kode"></div>
+        <div class="col-md-2"><select name="tipe_potongan" class="form-select"><option value="persentase">Persentase</option><option value="nominal">Nominal</option></select></div>
+        <div class="col-md-2"><input type="text" name="nilai_potongan" class="form-control" placeholder="Nilai"></div>
+        <div class="col-md-2"><input type="text" name="min_pembelian" class="form-control" placeholder="Min Belanja"></div>
+        <div class="col-md-1"><input type="text" name="kuota_penggunaan" class="form-control" placeholder="Kuota"></div>
+        <div class="col-md-2 d-flex gap-2"><button class="btn btn-primary" type="submit">Tambah Voucher</button></div>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead><tr><th>Kode</th><th>Tipe</th><th>Nilai</th><th>Min Belanja</th><th>Kuota</th><th>Terpakai</th><th>Kadaluarsa</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for v in vouchers %}
+            <tr>
+              <td>{{ v.kode_voucher }}</td>
+              <td>{{ v.get_tipe_potongan_display }}</td>
+              <td>{{ v.nilai_potongan }}</td>
+              <td>{{ v.min_pembelian }}</td>
+              <td>{{ v.kuota_penggunaan }}</td>
+              <td>{{ v.sudah_dipakai }}</td>
+              <td>{% if v.tanggal_kadaluarsa %}{{ v.tanggal_kadaluarsa|date:'d M Y' }}{% else %}-{% endif %}</td>
+              <td>{% if v.is_active %}<span class="badge bg-success">Aktif</span>{% else %}<span class="badge bg-secondary">Nonaktif</span>{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,1 @@
+web: gunicorn ananda_kids.wsgi

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Laporan Penjualan{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1 class="h5 mb-3">Laporan</h1>
+
+  <div class="row mb-3">
+    <div class="col-md-3">
+      <div class="card p-3 text-center">
+        <div class="h6">Total Pesanan</div>
+        <div class="fs-4 fw-bold">{{ total_orders|default:0 }}</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 text-center">
+        <div class="h6">Total Pendapatan</div>
+        <div class="fs-4 fw-bold">Rp {{ total_revenue|default:0|floatformat:0 }}</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 text-center">
+        <div class="h6">Rata-rata Order Value</div>
+        <div class="fs-4 fw-bold">Rp {{ avg_order_value|default:0|floatformat:0 }}</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card p-3 text-center">
+        <div class="h6">Total Produk Terjual</div>
+        <div class="fs-4 fw-bold">{{ total_items_sold|default:0 }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-3 p-3">
+    <form method="get" class="row g-2 align-items-end">
+      <div class="col-md-3"><label class="form-label">Start</label><input type="date" name="start_date" value="{{ start_date }}" class="form-control"></div>
+      <div class="col-md-3"><label class="form-label">End</label><input type="date" name="end_date" value="{{ end_date }}" class="form-control"></div>
+      <div class="col-md-2"><button class="btn btn-primary">Filter</button></div>
+    </form>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h6>Produk Terlaris (Top 5)</h6>
+        <ul class="list-group">
+          {% for p in best_products %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              {{ p.product__name }} <span class="badge bg-primary">{{ p.total_qty }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h6>Pesanan Terbaru</h6>
+        <div class="table-responsive">
+          <table class="table table-sm">
+            <thead><tr><th>Nomor</th><th>Tanggal</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+              {% for o in recent_orders %}
+                <tr>
+                  <td>#{{ o.id }}</td>
+                  <td>{{ o.created_at|date:'d M Y H:i' }}</td>
+                  <td>Rp {{ o.total_price|floatformat:0 }}</td>
+                  <td>{{ o.get_status_display|default:o.status }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

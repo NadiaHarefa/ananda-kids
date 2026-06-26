@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Dasbor{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <h1 class="mb-0">Dasbor</h1>
+  </div>
+
+  <div class="card-custom p-4 mb-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h4 class="mb-0">Profil Saya</h4>
+      <a href="{% url 'edit_profile' %}" class="btn btn-sm btn-primary-custom">
+        <i class="bi bi-pencil-square me-2"></i>Edit Profil
+      </a>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="small text-muted">Nama</div>
+        <div class="fw-semibold">{{ user.full_name|default:user.email|default:'-' }}</div>
+      </div>
+      <div class="col-md-6">
+        <div class="small text-muted">Jenis Kelamin</div>
+        <div class="fw-semibold">{{ user.get_gender_display|default:'-' }}</div>
+      </div>
+      <div class="col-md-6">
+        <div class="small text-muted">Tanggal Lahir</div>
+        <div class="fw-semibold">{{ user.date_of_birth|date:'d F Y'|default:'-' }}</div>
+      </div>
+      <div class="col-md-6">
+        <div class="small text-muted">No. HP</div>
+        <div class="fw-semibold">{{ user.phone_number|default:'-' }}</div>
+      </div>
+      <div class="col-md-12">
+        <div class="small text-muted">Email</div>
+        <div class="fw-semibold">{{ user.email|default:'-' }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-3">
+      <div class="p-3 rounded-3" style="background:var(--clr-surface);border:1px solid var(--clr-gray-200);">
+        <div class="small text-muted">Saldo Wallet</div>
+        <div class="fw-bold fs-4">Rp {{ user.wallet_balance|default:"0" }}</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="p-3 rounded-3" style="background:var(--clr-surface);border:1px solid var(--clr-gray-200);">
+        <div class="small text-muted">Pesanan Aktif</div>
+        <div class="fw-bold fs-4">{{ orders_active_count|default:"0" }}</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="p-3 rounded-3" style="background:var(--clr-surface);border:1px solid var(--clr-gray-200);">
+        <div class="small text-muted">Ulasan</div>
+        <div class="fw-bold fs-4">{{ reviews_count|default:"0" }}</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="p-3 rounded-3" style="background:var(--clr-surface);border:1px solid var(--clr-gray-200);">
+        <div class="small text-muted">Wishlist</div>
+        <div class="fw-bold fs-4">{{ wishlist_count|default:"0" }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <h4>Pesanan Terakhir</h4>
+    {% if last_orders %}
+      <ul class="list-group">
+        {% for o in last_orders %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <div class="fw-bold">#{{ o.id }} - {{ o.status }}</div>
+            <div class="small text-muted">{{ o.created_at }}</div>
+          </div>
+          <div class="text-end">
+            <div class="fw-bold">Rp {{ o.total }}</div>
+            <a href="{% url 'order_detail' o.id %}" class="small">Lihat</a>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-muted">Belum ada pesanan.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

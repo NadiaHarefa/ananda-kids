@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Instruksi Pembayaran{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}">Beranda</a></li>
+      <li class="breadcrumb-item active">Pembayaran</li>
+    </ol>
+  </nav>
+
+  <div class="row">
+    <div class="col-md-8">
+      <!-- Status Card -->
+      <div class="alert alert-warning d-flex align-items-center mb-4">
+        <i class="fas fa-clock me-2" style="font-size: 24px;"></i>
+        <div>
+          <strong>Menunggu Pembayaran</strong>
+          <br>
+          <small>Silakan lakukan pembayaran sebelum: <strong>{{ payment.expired_at|date:"d M Y H:i" }}</strong></small>
+        </div>
+      </div>
+
+      <!-- Payment Instructions -->
+      {% if payment_type == 'va' %}
+      <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">🏦 Transfer ke Virtual Account</h5>
+        </div>
+        <div class="card-body">
+          <div class="alert alert-info">
+            <strong>Bank:</strong> {{ gateway.bank }}<br>
+            <strong>Nomor Rekening Virtual:</strong>
+          </div>
+          <div class="card bg-light p-3 text-center mb-3">
+            <div style="font-size: 32px; font-weight: bold; letter-spacing: 2px; font-family: monospace;">
+              {{ gateway.va_number }}
+            </div>
+            <small class="text-muted">Tekan tombol copy di bawah untuk menyalin nomor</small>
+          </div>
+          <button type="button" class="btn btn-outline-primary btn-sm" onclick="copyToClipboard('{{ gateway.va_number }}')">
+            📋 Salin Nomor Rekening
+          </button>
+          
+          <h6 class="mt-4 mb-2">Langkah-langkah pembayaran:</h6>
+          <ol>
+            <li>Buka aplikasi mobile banking atau internet banking Anda</li>
+            <li>Pilih menu "Transfer" → "Virtual Account"</li>
+            <li>Masukkan nomor rekening virtual di atas</li>
+            <li>Masukkan nominal: <strong>Rp {{ payment.amount|intcomma }}</strong></li>
+            <li>Konfirmasi dan selesaikan transaksi</li>
+            <li>Pembayaran akan langsung terverifikasi</li>
+          </ol>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if payment_type == 'qris' %}
+      <div class="card mb-4">
+        <div class="card-header bg-danger text-white">
+          <h5 class="mb-0">📱 Pembayaran QRIS</h5>
+        </div>
+        <div class="card-body">
+          <p>Pindai QR Code di bawah dengan aplikasi dompet digital atau banking Anda:</p>
+          <div class="text-center p-4 bg-light rounded">
+            <img src="{{ gateway.qr_url }}" alt="QRIS" style="max-width: 300px; width: 100%; height: auto;">
+          </div>
+          <p class="mt-3 text-muted small">ID Pesanan: <code>{{ payment.gateway_order_id }}</code></p>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if payment_type == 'ewallet' %}
+      <div class="card mb-4">
+        <div class="card-header bg-success text-white">
+          <h5 class="mb-0">💳 Pembayaran {{ gateway.ewallet }}</h5>
+        </div>
+        <div class="card-body">
+          <p>Klik tombol di bawah untuk membuka aplikasi {{ gateway.ewallet }} dan selesaikan pembayaran:</p>
+          <a href="{{ gateway.deeplink }}" class="btn btn-success btn-lg w-100 mb-3">
+            Lanjut ke {{ gateway.ewallet }}
+          </a>
+          
+          <div class="alert alert-info small">
+            Atau pindai QR Code di bawah:
+          </div>
+          <div class="text-center p-4 bg-light rounded">
+            <img src="{{ gateway.qr_url }}" alt="{{ gateway.ewallet }}" style="max-width: 250px; width: 100%; height: auto;">
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if payment_type == 'cod' %}
+      <div class="card mb-4">
+        <div class="card-header bg-success text-white">
+          <h5 class="mb-0">🚚 Bayar di Tempat (COD)</h5>
+        </div>
+        <div class="card-body">
+          <div class="alert alert-success">
+            <strong>✓ Pembayaran COD Dikonfirmasi!</strong>
+            <br>Anda akan membayar saat barang tiba: <strong>Rp {{ payment.amount|intcomma }}</strong>
+          </div>
+          <p>Catatan penting:</p>
+          <ul>
+            <li>Pastikan ada uang tunai saat pengiriman tiba</li>
+            <li>Verifikasi barang sebelum membayar</li>
+            <li>Simpan struk pembayaran dari kurir</li>
+          </ul>
+          <a href="{% url 'payment_success' payment.id %}" class="btn btn-success">
+            Lanjut ke Konfirmasi Pesanan
+          </a>
+        </div>
+      </div>
+      {% endif %}
+
+      {% if payment_type == 'card' %}
+      <div class="card mb-4">
+        <div class="card-header bg-info text-white">
+          <h5 class="mb-0">💳 Pembayaran Kartu Kredit / Debit</h5>
+        </div>
+        <div class="card-body">
+          <p>Klik tombol di bawah untuk melanjutkan ke halaman pembayaran kartu aman:</p>
+          <a href="{{ gateway.redirect_url }}" class="btn btn-info btn-lg w-100">
+            Lanjut ke Halaman Pembayaran Kartu
+          </a>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Generic Instructions -->
+      <div class="card">
+        <div class="card-header">
+          <h6 class="mb-0">📋 Detail Transaksi</h6>
+        </div>
+        <div class="card-body">
+          <table class="table table-sm mb-0">
+            <tbody>
+              <tr>
+                <td><strong>ID Transaksi:</strong></td>
+                <td><code>{{ payment.id }}</code></td>
+              </tr>
+              <tr>
+                <td><strong>Metode:</strong></td>
+                <td>{{ payment.get_method_display }}</td>
+              </tr>
+              <tr>
+                <td><strong>Nominal:</strong></td>
+                <td><strong>Rp {{ payment.amount|intcomma }}</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Status:</strong></td>
+                <td>
+                  <span class="badge bg-warning">{{ payment.get_status_display }}</span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Berlaku Hingga:</strong></td>
+                <td>{{ payment.expired_at|date:"d M Y H:i" }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h6 class="card-title">⏱️ Waktu Pembayaran</h6>
+          <div id="countdown" style="font-size: 24px; font-weight: bold; color: #e74c3c;">
+            Menghitung...
+          </div>
+          <small class="text-muted">Pembayaran akan otomatis dibatalkan jika waktu habis</small>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h6 class="card-title mb-3">❓ Bantuan</h6>
+          <p class="small text-muted mb-2">Butuh bantuan? Hubungi layanan pelanggan kami:</p>
+          <ul class="small text-muted list-unstyled">
+            <li>📧 Surel: support@anandakids.com</li>
+            <li>📞 Telepon: (021) 123-4567</li>
+            <li>💬 WhatsApp: +62 858-1584-6696</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function copyToClipboard(text) {
+    navigator.clipboard.writeText(text).then(() => {
+      alert('Nomor rekening berhasil disalin!');
+    });
+  }
+
+  function updateCountdown() {
+    const expiredAt = new Date('{{ payment.expired_at|date:"c" }}');
+    const now = new Date();
+    const diff = expiredAt - now;
+
+    if (diff <= 0) {
+      document.getElementById('countdown').innerHTML = 'Waktu Habis';
+      document.getElementById('countdown').style.color = '#dc3545';
+      return;
+    }
+
+    const hours = Math.floor(diff / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById('countdown').innerHTML = 
+      `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+{% endblock %}

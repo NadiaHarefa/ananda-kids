@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}Detail Pesanan - Admin{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}">Admin</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'admin_orders' %}">Pesanan</a></li>
+      <li class="breadcrumb-item active">{{ order.order_number }}</li>
+    </ol>
+  </nav>
+
+  <!-- Back Button -->
+  <a href="{% url 'admin_orders' %}" class="btn btn-outline-primary-custom mb-4">← Kembali</a>
+
+  <!-- Order Header -->
+  <div class="row mb-4">
+    <div class="col-md-8">
+      <h2>📦 {{ order.order_number }}</h2>
+      <p class="text-muted">{{ order.created_at|date:"d M Y \p\u0069kul H:i" }}</p>
+    </div>
+    <div class="col-md-4 text-end">
+      <span class="badge" style="background: {% if order.status == 'completed' %}#10b981{% elif order.status == 'cancelled' %}#ef4444{% elif order.status == 'shipped' %}#3b82f6{% else %}#f59e0b{% endif %}; color: #fff; font-size: 14px; padding: 8px 12px;">
+        {{ order.get_status_display }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Order Details Grid -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Informasi Pelanggan</h5>
+          <p><strong>Email:</strong> {{ order.user.email }}</p>
+          <p><strong>Nama:</strong> {{ order.user.full_name|default:"—" }}</p>
+          <p><strong>Telepon:</strong> {{ order.user.phone_number|default:"—" }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Informasi Pengiriman</h5>
+          <p><strong>Total:</strong> Rp{{ order.total_price|intcomma }}</p>
+          <p><strong>No. Resi:</strong> {{ order.resi_number|default:"—" }}</p>
+          <p><strong>Status Terakhir:</strong> 
+            {% if order.latest_status %}
+              {{ order.latest_status.get_status_display|default:order.latest_status.status }}
+            {% else %}
+              —
+            {% endif %}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Items -->
+  <div class="card mb-4">
+    <div class="card-header bg-light">
+      <h5 class="mb-0">📋 Item Pesanan</h5>
+    </div>
+    <div class="card-body">
+      {% if order.items.all %}
+        <table class="table table-sm">
+          <thead>
+            <tr>
+              <th>Produk</th>
+              <th style="width: 80px;">Qty</th>
+              <th style="width: 120px;">Harga</th>
+              <th style="width: 120px;">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in order.items.all %}
+            <tr>
+              <td>{{ item.product.name }}</td>
+              <td>{{ item.quantity }}</td>
+              <td>Rp{{ item.price|intcomma }}</td>
+              <td>
+                <span class="item-total" data-price="{{ item.price }}" data-qty="{{ item.quantity }}">
+                  Rp<span>0</span>
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="text-muted">Tidak ada item</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Tracking History -->
+  <div class="card mb-4">
+    <div class="card-header bg-light">
+      <h5 class="mb-0">📍 Riwayat Tracking</h5>
+    </div>
+    <div class="card-body">
+      {% if order.riwayat_status.all %}
+        <div class="timeline">
+          {% for status in order.riwayat_status.all|dictsort:"-timestamp" %}
+          <div class="timeline-item mb-3 pb-3" style="border-bottom: 1px solid #eee;">
+            <div class="d-flex gap-2">
+              <div>
+                <div class="badge bg-primary" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+                  📦
+                </div>
+              </div>
+              <div class="flex-grow-1">
+                <h6 class="mb-1">
+                  <strong>{{ status.get_status_display }}</strong>
+                  <span class="small text-muted float-end">{{ status.timestamp|date:"d M H:i" }}</span>
+                </h6>
+                {% if status.keterangan %}
+                  <p class="mb-1 small">{{ status.keterangan }}</p>
+                {% endif %}
+                {% if status.lokasi %}
+                  <p class="mb-0 small text-info">📍 {{ status.lokasi }}</p>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-muted">Belum ada tracking</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Update Form -->
+  <div class="card">
+    <div class="card-header bg-light">
+      <h5 class="mb-0">✏️ Update Status</h5>
+    </div>
+    <div class="card-body">
+      <form method="POST" action="{% url 'update_order_status' order.id %}">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label for="status" class="form-label">Status Tracking</label>
+          <select name="status" id="status" class="form-select" required>
+            <option value="">-- Pilih Status --</option>
+            {% for code, label in status_choices %}
+            <option value="{{ code }}" {% if order.status == code %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+          <small class="text-muted">Pilih status baru untuk pesanan ini</small>
+        </div>
+
+        <div class="mb-3">
+          <label for="resi_number" class="form-label">No. Resi Kurir</label>
+          <input type="text" name="resi_number" id="resi_number" placeholder="cth: JT123456789" 
+                 value="{{ order.resi_number|default:'' }}" class="form-control">
+          <small class="text-muted">Nomor resi dari kurir (JNE, TIKI, JNT, dll)</small>
+        </div>
+
+        <div class="mb-3">
+          <label for="lokasi" class="form-label">Lokasi Paket</label>
+          <input type="text" name="lokasi" id="lokasi" placeholder="cth: Gudang Jakarta, Kantor Pos Bogor" 
+                 class="form-control">
+          <small class="text-muted">Di mana paket berada sekarang</small>
+        </div>
+
+        <div class="mb-3">
+          <label for="catatan" class="form-label">Keterangan Tambahan</label>
+          <textarea name="catatan" id="catatan" placeholder="cth: Delayed due to weather" 
+                    rows="3" class="form-control"></textarea>
+          <small class="text-muted">Catatan dari admin (opsional)</small>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-success">✓ Update Status</button>
+          <a href="{% url 'admin_orders' %}" class="btn btn-secondary">Batal</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+  .timeline {
+    position: relative;
+    padding-left: 0;
+  }
+
+  .timeline-item {
+    position: relative;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .btn-outline-primary-custom {
+    border-color: #007bff;
+    color: #007bff;
+  }
+
+  .btn-outline-primary-custom:hover {
+    background-color: #007bff;
+    color: white;
+  }
+
+  .card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+
+  .card-header {
+    border-bottom: 1px solid #ddd;
+    padding: 12px 16px;
+  }
+</style>
+
+<script>
+  // Calculate item totals
+  document.querySelectorAll('.item-total').forEach(el => {
+    const price = parseInt(el.dataset.price) || 0;
+    const qty = parseInt(el.dataset.qty) || 0;
+    const total = price * qty;
+    
+    // Format number with separator
+    const formatted = total.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    el.querySelector('span').textContent = formatted;
+  });
+</script>
+{% endblock %}

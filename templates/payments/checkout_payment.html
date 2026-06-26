@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Pilih Metode Pembayaran{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}">Beranda</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'cart' %}">Keranjang</a></li>
+      <li class="breadcrumb-item active">Pembayaran</li>
+    </ol>
+  </nav>
+
+  <h1 class="mb-4">Pilih Metode Pembayaran</h1>
+
+  <!-- Ringkasan Pesanan -->
+  <div class="row mb-4">
+    <div class="col-md-8">
+      <div class="card mb-4">
+        <div class="card-header bg-light">
+          <h5 class="mb-0">Ringkasan Pesanan</h5>
+        </div>
+        <div class="card-body">
+          <!-- Cart Items with Images -->
+          {% if cart_items %}
+          <div class="mb-3" style="max-height: 300px; overflow-y: auto;">
+            {% for item in cart_items %}
+            <div class="d-flex gap-2 mb-3 p-2 border-bottom">
+              <div style="width: 60px; height: 60px; background: #f3f4f6; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                {% if item.product.image %}
+                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                {% else %}
+                <span style="font-size: 24px;">👕</span>
+                {% endif %}
+              </div>
+              <div class="flex-grow-1" style="font-size: 14px;">
+                <div class="fw-bold">{{ item.product.name }}</div>
+                <div class="text-muted small">{{ item.qty }} × Rp {{ item.product.harga_eceran|intcomma }}</div>
+                <div class="text-muted small">Ukuran: {{ item.size }}</div>
+              </div>
+              <div class="text-end fw-bold" style="font-size: 14px;">
+                Rp {{ item.product.harga_eceran|intcomma }}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          <hr />
+          {% endif %}
+
+          <div class="row mb-2">
+            <div class="col-6">Subtotal:</div>
+            <div class="col-6 text-end">Rp {{ cart_total|intcomma }}</div>
+          </div>
+          <div class="row mb-2">
+            <div class="col-6">Ongkos Kirim:</div>
+            <div class="col-6 text-end">Rp {{ shipping_cost|intcomma }}</div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-6">Biaya Layanan:</div>
+            <div class="col-6 text-end">Rp {{ service_fee|intcomma }}</div>
+          </div>
+          <hr />
+          <div class="row">
+            <div class="col-6 fw-bold fs-5">Total:</div>
+            <div class="col-6 text-end fw-bold fs-5" style="color: #e74c3c;">Rp {{ total|intcomma }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metode Pembayaran -->
+      <form id="paymentForm" method="POST" action="{% url 'process_payment' %}">
+        {% csrf_token %}
+        <input type="hidden" name="amount" value="{{ total }}">
+
+        {% for group in payment_methods %}
+        <div class="card mb-3">
+          <div class="card-header bg-light">
+            <h6 class="mb-0">{{ group.icon }} {{ group.group }}</h6>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              {% for method in group.methods %}
+              <div class="col-md-6 mb-3">
+                <label class="payment-option">
+                  <input type="radio" name="method" value="{{ method.id }}" required>
+                 <div class="payment-card" style="border-color: '{{ method.color }}';">
+                    <div class="payment-logo">{{ method.logo }}</div>
+                    <div class="payment-name">{{ method.name }}</div>
+                  </div>
+                </label>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+
+        <div class="d-flex gap-2">
+          <a href="{% url 'cart' %}" class="btn btn-outline-secondary">Kembali ke Keranjang</a>
+          <button type="submit" class="btn btn-primary flex-grow-1">Lanjut ke Pembayaran</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right Sidebar Info -->
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-header bg-light">
+          <h6 class="mb-0">Alamat Pengiriman</h6>
+        </div>
+        <div class="card-body">
+          <div class="small text-muted">Alamat default yang digunakan untuk pengiriman:</div>
+          <div class="mt-2 fw-semibold">{{ shipping_address }}</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header bg-info text-white">
+          <h6 class="mb-0">💡 Tips Pembayaran</h6>
+        </div>
+        <div class="card-body small text-muted">
+          <ul class="list-unstyled">
+            <li class="mb-2">✓ Pastikan Anda memiliki saldo yang cukup</li>
+            <li class="mb-2">✓ Pembayaran berlaku 24 jam</li>
+            <li class="mb-2">✓ Setelah pembayaran, order langsung diproses</li>
+            <li>✓ Simpan bukti pembayaran untuk referensi</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .payment-option {
+    cursor: pointer;
+    display: block;
+  }
+  
+  .payment-option input {
+    display: none;
+  }
+  
+  .payment-card {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    transition: all 0.3s;
+    background: #f9f9f9;
+  }
+  
+  .payment-option input:checked + .payment-card {
+    border-color: var(--bs-primary);
+    background: #e7f3ff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .payment-logo {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  
+  .payment-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+  }
+</style>
+{% endblock %}

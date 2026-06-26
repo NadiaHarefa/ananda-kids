@@ -1,0 +1,118 @@
+<!-- Reusable filter panel — used in sidebar (desktop) and offcanvas (mobile) -->
+<form method="GET" action="{% url 'products' %}" id="filterForm">
+  <input type="hidden" name="page" value="1" />
+  <!-- Keep existing query params -->
+  {% if request.GET.q %}<input type="hidden" name="q" value="{{ request.GET.q }}" />{% endif %}
+  {% if request.GET.sort %}<input type="hidden" name="sort" value="{{ request.GET.sort }}" />{% endif %}
+
+  <!-- Category -->
+  <div class="mb-4">
+    <div class="filter-section-title">Kategori</div>
+    <div class="form-check filter-check mb-2">
+      <input class="form-check-input" type="radio" name="category" id="catAll" value=""
+        {% if not request.GET.category %}checked{% endif %} onchange="this.form.submit()" />
+      <label class="form-check-label" for="catAll">
+        Semua Produk <span style="background:var(--clr-gray-100);border-radius:20px;padding:.1rem .5rem;font-size:.75rem;font-weight:700;">248</span>
+      </label>
+    </div>
+    <div class="form-check filter-check mb-2">
+      <input class="form-check-input" type="radio" name="category" id="catBayi" value="bayi"
+        {% if request.GET.category == 'bayi' %}checked{% endif %} onchange="this.form.submit()" />
+      <label class="form-check-label" for="catBayi">
+        Bayi (0–2 tahun) <span style="background:var(--clr-gray-100);border-radius:20px;padding:.1rem .5rem;font-size:.75rem;font-weight:700;">52</span>
+      </label>
+    </div>
+    <div class="form-check filter-check mb-2">
+      <input class="form-check-input" type="radio" name="category" id="catBalita" value="balita"
+        {% if request.GET.category == 'balita' %}checked{% endif %} onchange="this.form.submit()" />
+      <label class="form-check-label" for="catBalita">
+        Balita (2–5 tahun) <span style="background:var(--clr-gray-100);border-radius:20px;padding:.1rem .5rem;font-size:.75rem;font-weight:700;">78</span>
+      </label>
+    </div>
+    <div class="form-check filter-check mb-2">
+      <input class="form-check-input" type="radio" name="category" id="catAnak" value="anak"
+        {% if request.GET.category == 'anak' %}checked{% endif %} onchange="this.form.submit()" />
+      <label class="form-check-label" for="catAnak">
+        Anak (5–12 tahun) <span style="background:var(--clr-gray-100);border-radius:20px;padding:.1rem .5rem;font-size:.75rem;font-weight:700;">94</span>
+      </label>
+    </div>
+    <div class="form-check filter-check mb-2">
+      <input class="form-check-input" type="radio" name="category" id="catSeragam" value="seragam"
+        {% if request.GET.category == 'seragam' %}checked{% endif %} onchange="this.form.submit()" />
+      <label class="form-check-label" for="catSeragam">
+        Seragam Sekolah <span style="background:var(--clr-gray-100);border-radius:20px;padding:.1rem .5rem;font-size:.75rem;font-weight:700;">24</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Price Range -->
+  <div class="mb-4">
+    <div class="filter-section-title">Rentang Harga</div>
+    <div class="d-flex justify-content-between mb-2" style="font-size:.85rem;font-family:var(--font-display);font-weight:700;color:var(--clr-text);">
+      <span id="priceMin">Rp 0</span>
+      <span id="priceMax">Rp 300.000</span>
+    </div>
+    <input type="range" class="price-range-input" min="0" max="300000" step="5000"
+      value="{{ request.GET.price_max|default:'300000' }}" id="priceSlider"
+      name="price_max" onchange="updatePriceLabel(this)" />
+  </div>
+
+  <!-- Size -->
+  <div class="mb-4">
+    <div class="filter-section-title">Ukuran</div>
+    <div class="d-flex flex-wrap gap-2">
+      {% for size in "0-3M|3-6M|6-12M|1T|2T|3T|4T|5T|6|7|8|10|12|14"|split:"|" %}
+      <input type="checkbox" class="btn-check" id="size{{ size }}" name="size" value="{{ size }}"
+        autocomplete="off" {% if size in selected_sizes %}checked{% endif %} />
+      <label class="btn btn-sm" for="size{{ size }}"
+        style="border-radius:var(--radius-sm);border:1.5px solid var(--clr-gray-200);font-family:var(--font-display);font-weight:700;font-size:.78rem;padding:.25rem .55rem;color:var(--clr-text-light);">
+        {{ size }}
+      </label>
+      {% endfor %}
+    </div>
+    <style>
+      .btn-check:checked + label {
+        background: var(--clr-primary-light) !important;
+        border-color: var(--clr-primary) !important;
+        color: var(--clr-primary) !important;
+      }
+    </style>
+  </div>
+
+  <!-- Rating -->
+  <div class="mb-4">
+    <div class="filter-section-title">Rating Minimum</div>
+    {% for r in "5 4 3"|split:" " %}
+    <div class="form-check filter-check mb-2">
+      <input class="form-check-input" type="radio" name="min_rating" id="rat{{ r }}" value="{{ r }}"
+        {% if request.GET.min_rating == r %}checked{% endif %} onchange="this.form.submit()" />
+      <label class="form-check-label" for="rat{{ r }}">
+        <span>
+          {% for s in "12345"|make_list %}
+          <i class="bi bi-star{% if forloop.counter <= r %}-fill{% endif %}" style="color:#f59e0b;font-size:.75rem;"></i>
+          {% endfor %}
+          &amp; ke atas
+        </span>
+      </label>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Apply button -->
+  <div class="d-grid gap-2">
+    <button type="submit" class="btn btn-primary-custom">
+      <i class="bi bi-check2 me-2"></i>Terapkan Filter
+    </button>
+    <a href="{% url 'products' %}" class="btn btn-outline-secondary btn-sm"
+      style="border-radius:var(--radius-xl);font-family:var(--font-display);font-weight:700;">
+      <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+    </a>
+  </div>
+</form>
+
+<script>
+function updatePriceLabel(el) {
+  const val = parseInt(el.value).toLocaleString('id-ID');
+  document.getElementById('priceMax').textContent = 'Rp ' + val;
+}
+</script>

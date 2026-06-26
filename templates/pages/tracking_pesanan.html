@@ -1,0 +1,265 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      
+      <!-- Header -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+          <h5 class="fw-bold mb-1">Lacak Pesanan</h5>
+          <p class="text-muted mb-2">
+            No. Pesanan: 
+            <span class="fw-600 text-primary">
+              {{ order.order_number }}
+            </span>
+          </p>
+          {% if order.resi_number %}
+          <div class="alert alert-info py-2 mb-0">
+            <i class="bi bi-truck me-2"></i>
+            <strong>No. Resi:</strong> {{ order.resi_number }}
+            {% if order.metode_bayar %}
+            &nbsp;|&nbsp; Kurir: {{ order.metode_bayar }}
+            {% endif %}
+          </div>
+          {% else %}
+          <div class="alert alert-warning py-2 mb-0">
+            <i class="bi bi-clock me-2"></i>
+            Nomor resi belum tersedia. 
+            Akan diupdate setelah barang dikirim.
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Peta Tracking dengan Leaflet -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-3">
+          <h6 class="fw-bold mb-3">📍 Lokasi Pengiriman Terakhir</h6>
+          <div id="tracking-map" style="height: 280px; border-radius: 8px; overflow: hidden;" class="shadow-sm"></div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+          <h6 class="fw-bold mb-4">Status Perjalanan Barang</h6>
+          
+          <div class="tracking-timeline">
+            {% for item in timeline %}
+            <div class="tracking-item d-flex gap-3 {% if not forloop.last %}mb-0{% endif %}">
+              
+              <!-- Titik dan Garis -->
+              <div class="tracking-indicator d-flex flex-column align-items-center">
+                <div class="tracking-dot {% if item.aktif %}dot-aktif{% elif item.sudah_dilalui %}dot-selesai{% else %}dot-belum{% endif %}">
+                  {% if item.sudah_dilalui %}
+                    <i class="bi bi-check-lg"></i>
+                  {% elif item.aktif %}
+                    <i class="bi bi-circle-fill"></i>
+                  {% else %}
+                    <i class="bi bi-circle"></i>
+                  {% endif %}
+                </div>
+                {% if not forloop.last %}
+                <div class="tracking-line {% if item.sudah_dilalui %}line-selesai{% else %}line-belum{% endif %}"></div>
+                {% endif %}
+              </div>
+               
+              <!-- Konten -->
+              <div class="tracking-content pb-4">
+                <p class="mb-0 {% if item.aktif %}fw-bold text-primary{% elif item.sudah_dilalui %}fw-600 text-dark{% else %}text-muted{% endif %}">
+                  {{ item.label }}
+                </p>
+                {% if item.timestamp %}
+                <small class="text-muted">
+                  <i class="bi bi-clock me-1"></i>
+                  {{ item.timestamp|date:"d M Y, H:i" }} WIB
+                </small>
+                {% endif %}
+                {% if item.keterangan %}
+                <p class="small text-secondary mb-0 mt-1">
+                  {{ item.keterangan }}
+                </p>
+                {% endif %}
+                {% if item.lokasi %}
+                <p class="small text-secondary mb-0">
+                  <i class="bi bi-geo-alt me-1"></i>
+                  {{ item.lokasi }}
+                </p>
+                {% endif %}
+              </div>
+               
+            </div>
+            {% endfor %}
+          </div>
+          
+        </div>
+      </div>
+
+      <!-- Tombol Bawah -->
+      <div class="d-flex gap-2 mt-3">
+        <a href="{% url 'order_detail' order.id %}" class="btn btn-outline-primary flex-fill">
+          <i class="bi bi-arrow-left me-2"></i>
+          Detail Pesanan
+        </a>
+        <a href="{% url 'pesanan_saya' %}" class="btn btn-primary flex-fill">
+          <i class="bi bi-bag-check me-2"></i>
+          Pesanan Saya
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<!-- Leaflet JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+<style>
+.tracking-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  z-index: 1;
+}
+.dot-selesai {
+  background: #198754;
+  color: white;
+}
+.dot-aktif {
+  background: #0d6efd;
+  color: white;
+  animation: pulse 1.5s infinite;
+}
+.dot-belum {
+  background: #e9ecef;
+  color: #adb5bd;
+  border: 2px solid #dee2e6;
+}
+.tracking-line {
+  width: 2px;
+  flex: 1;
+  min-height: 24px;
+}
+.line-selesai {
+  background: #198754;
+}
+.line-belum {
+  background: #dee2e6;
+}
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(13,110,253,0.4); }
+  70%  { box-shadow: 0 0 0 8px rgba(13,110,253,0); }
+  100% { box-shadow: 0 0 0 0 rgba(13,110,253,0); }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Inisialisasi Peta Leaflet
+  const map = L.map('tracking-map').setView([-2.5489, 118.0149], 4); // Pusat Indonesia
+  
+  // Tambah Layer Peta OpenStreetMap
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors',
+    maxZoom: 19,
+  }).addTo(map);
+
+  // Data Lokasi dari Backend (Null-Safe)
+  const lastLocation = "{{ status_terakhir.lokasi|escapejs|default:'' }}".trim();
+  const resiNumber = "{{ order.resi_number|escapejs|default:'' }}".trim();
+  
+  // Fungsi Geocoding menggunakan Nominatim
+  async function geocodeLocation(locationName) {
+    if (!locationName || locationName === '') {
+      // Default: Pusat Indonesia
+      return [-2.5489, 118.0149];
+    }
+    
+    try {
+      const response = await fetch(
+        `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(locationName)}&format=json&limit=1`,
+        { timeout: 5000 }
+      );
+      
+      if (!response.ok) throw new Error('Geocoding request failed');
+      
+      const data = await response.json();
+      
+      if (data && data.length > 0) {
+        const lat = parseFloat(data[0].lat);
+        const lon = parseFloat(data[0].lon);
+        if (!isNaN(lat) && !isNaN(lon)) {
+          return [lat, lon];
+        }
+      }
+    } catch (error) {
+      console.error('Geocoding error:', error);
+    }
+    
+    // Fallback: Default Indonesia
+    return [-2.5489, 118.0149];
+  }
+
+  // Tampilkan Marker dan Arahkan Peta
+  async function showTrackingLocation() {
+    const coordinates = await geocodeLocation(lastLocation);
+    
+    // Arahkan peta ke koordinat
+    map.setView(coordinates, lastLocation ? 12 : 4);
+    
+    // Tambahkan Marker hanya jika ada lokasi
+    if (lastLocation) {
+      const popupText = `
+        <div style="text-align: center; font-size: 13px;">
+          <strong>📦 Lokasi Kurir</strong><br>
+          ${lastLocation}<br>
+          ${resiNumber ? `<small>Resi: ${resiNumber}</small>` : ''}
+        </div>
+      `;
+      
+      L.marker(coordinates, {
+        icon: L.icon({
+          iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png',
+          shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
+          iconSize: [25, 41],
+          shadowSize: [41, 41],
+          iconAnchor: [12, 41],
+          shadowAnchor: [13, 41],
+          popupAnchor: [1, -34],
+        })
+      })
+      .bindPopup(popupText)
+      .addTo(map)
+      .openPopup();
+    } else {
+      // Jika tidak ada lokasi, tampilkan marker di pusat Indonesia dengan text info
+      L.marker(coordinates, {
+        icon: L.icon({
+          iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-grey.png',
+          shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
+          iconSize: [25, 41],
+          shadowSize: [41, 41],
+          iconAnchor: [12, 41],
+          shadowAnchor: [13, 41],
+          popupAnchor: [1, -34],
+        })
+      })
+      .bindPopup('<div style="text-align: center;"><strong>📍 Lokasi Belum Tersedia</strong><br>Silakan tunggu update terbaru</div>')
+      .addTo(map)
+      .openPopup();
+    }
+  }
+
+  showTrackingLocation();
+});
+</script>
+{% endblock %}

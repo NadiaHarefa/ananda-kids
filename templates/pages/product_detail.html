@@ -1,0 +1,1049 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name|default:"Detail Produk" }}{% endblock %}
+
+
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+<style>
+
+  .product-gallery-swiper,
+  .product-gallery-thumbs {
+    width: 100%;
+  }
+
+  .product-gallery-swiper .swiper-slide {
+    width: 100%;
+    height: 100%;
+  }
+
+  .product-gallery-swiper .swiper-slide img,
+  .product-gallery-thumbs .swiper-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-gallery-thumbs .swiper-wrapper {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .product-gallery-thumbs .swiper-slide {
+    width: 72px !important;
+    height: 72px !important;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    border: 2.5px solid transparent;
+    transition: var(--transition);
+  }
+
+  .product-gallery-thumbs .swiper-slide-active,
+  .product-gallery-thumbs .swiper-slide-thumb-active {
+    border-color: var(--clr-primary);
+  }
+
+  .product-gallery-thumbs .swiper-slide:hover {
+    border-color: var(--clr-primary);
+  }
+
+  .product-thumb {
+
+    width: 72px; height: 72px; border-radius: var(--radius-md);
+
+    overflow: hidden; cursor: pointer; border: 2.5px solid transparent;
+
+    transition: var(--transition); background: var(--clr-gray-100);
+
+    display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+
+  }
+
+  .product-thumb.active,
+
+  .product-thumb:hover { border-color: var(--clr-primary); }
+
+
+
+  .main-img-wrap {
+
+    border-radius: var(--radius-lg); overflow: hidden;
+
+    background: var(--clr-gray-100); aspect-ratio: 1/1;
+
+    display: flex; align-items: center; justify-content: center;
+
+    font-size: 8rem; position: relative;
+
+    width: 100%;
+
+    max-width: 520px;
+
+  }
+
+  .main-img-wrap img {
+
+    width: 100%; height: 100%; object-fit: cover;
+
+  }
+
+  .img-badge {
+
+    position: absolute; top: 1rem; left: 1rem;
+
+    font-family: var(--font-display); font-weight: 800;
+
+    font-size: 1rem;
+
+    padding: .4rem .9rem;
+
+  }
+
+
+
+  .size-btn { transition: var(--transition); }
+
+  .size-btn.active,
+
+  .size-btn:hover {
+
+    background: var(--clr-primary) !important;
+
+    border-color: var(--clr-primary) !important;
+
+    color: #fff !important;
+
+  }
+
+  .size-btn.out-of-stock {
+
+    opacity: .4; cursor: not-allowed; text-decoration: line-through;
+
+  }
+
+
+
+  .qty-control {
+
+    display: inline-flex; align-items: center; border: 2px solid var(--clr-gray-200);
+
+    border-radius: var(--radius-xl); overflow: hidden;
+
+  }
+
+  .qty-btn {
+
+    width: 38px; height: 38px; border: none; background: var(--clr-gray-100);
+
+    font-family: var(--font-display); font-weight: 800; font-size: 1.1rem;
+
+    cursor: pointer; transition: var(--transition); display: flex;
+
+    align-items: center; justify-content: center; color: var(--clr-text);
+
+  }
+
+  .qty-btn:hover { background: var(--clr-primary); color: #fff; }
+
+  .qty-display {
+
+    min-width: 48px; text-align: center; font-family: var(--font-display);
+
+    font-weight: 800; font-size: 1rem;
+
+  }
+
+
+
+  .detail-tab .nav-link {
+
+    font-family: var(--font-display); font-weight: 700;
+
+    color: var(--clr-text-light); border: none; border-bottom: 3px solid transparent;
+
+    border-radius: 0; padding: .75rem 1.25rem;
+
+  }
+
+  .detail-tab .nav-link.active {
+
+    color: var(--clr-primary); border-bottom-color: var(--clr-primary);
+
+    background: transparent;
+
+  }
+
+
+
+  .review-card {
+
+    border-bottom: 1px solid var(--clr-gray-200); padding: 1.25rem 0;
+
+  }
+
+  .review-card:last-child { border-bottom: none; }
+
+
+
+  .sticky-cta-mobile {
+
+    position: fixed; bottom: 0; left: 0; right: 0;
+
+    background: var(--clr-surface); padding: 1rem;
+
+    border-top: 1px solid var(--clr-gray-200);
+
+    box-shadow: 0 -4px 20px rgba(0,0,0,.1);
+
+    z-index: 1000;
+
+    display: none;
+
+  }
+
+  @media (max-width: 767.98px) { .sticky-cta-mobile { display: block; } }
+
+  @media (max-width: 767.98px) { .desktop-cta { display: none !important; } }
+
+</style>
+
+{% endblock %}
+
+
+
+{% block content %}
+
+<div class="container py-4">
+
+
+
+  <!-- Breadcrumb -->
+
+  <nav aria-label="breadcrumb" class="mb-4">
+
+    <ol class="breadcrumb" style="font-family:var(--font-display);font-size:.85rem;">
+
+      <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-primary-custom">Beranda</a></li>
+
+      <li class="breadcrumb-item"><a href="{% url 'products' %}" class="text-primary-custom">Produk</a></li>
+
+      <li class="breadcrumb-item active">{{ product.name|default:"Dress Floral Cantik" }}</li>
+
+    </ol>
+
+  </nav>
+
+
+
+  <div class="row g-5">
+
+
+
+    <!-- ===== Images Column ===== -->
+
+    <div class="col-md-5">
+
+      <!-- Main image -->
+
+      <div class="main-img-wrap mb-3">
+
+        {% if product.image or product.images.all %}
+
+        <div class="swiper product-gallery-swiper">
+          <div class="swiper-wrapper">
+            {% if product.image %}
+            <div class="swiper-slide">
+              <img src="{{ product.image.url }}" alt="{{ product.name }}" />
+            </div>
+            {% endif %}
+            {% for img in product.images.all %}
+            <div class="swiper-slide">
+              <img src="{{ img.image.url }}" alt="{{ product.name }} thumbnail {{ forloop.counter }}" />
+            </div>
+            {% endfor %}
+          </div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+        </div>
+
+        {% else %}
+
+        <span>👗</span>
+
+        {% endif %}
+
+        <span class="img-badge badge rounded-pill" style="background:var(--clr-accent);">-28%</span>
+
+        <!-- Wishlist -->
+
+        <button class="btn position-absolute top-0 end-0 m-3 rounded-circle"
+
+          style="width:44px;height:44px;background:rgba(255,255,255,.9);border:none;color:var(--clr-text-light);"
+
+          id="wishlistBtn" title="Tambah ke wishlist">
+
+          <i class="bi bi-heart fs-5"></i>
+
+        </button>
+
+      </div>
+
+      <!-- Thumbnails -->
+
+      <div class="swiper product-gallery-thumbs pb-2">
+        <div class="swiper-wrapper">
+          {% for image_url in gallery_images %}
+          <div class="swiper-slide product-thumb" data-src="{{ image_url }}">
+            {% if image_url %}
+            <img src="{{ image_url }}" class="img-fluid" alt="{{ product.name }} thumbnail {{ forloop.counter }}" />
+            {% else %}
+            <span>👗</span>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+    </div>
+
+
+
+    <!-- ===== Details Column ===== -->
+
+    <div class="col-md-7">
+
+      <!-- Category & SKU -->
+
+      <div class="d-flex align-items-center gap-2 mb-2">
+
+        <span class="section-eyebrow" style="margin:0;">Kategori Anak</span>
+
+        <span style="font-size:.8rem;color:var(--clr-text-light);">SKU: AK-2024-DFL-001</span>
+
+      </div>
+
+
+
+      <!-- Name -->
+
+      <h1 style="font-family:var(--font-display);font-weight:900;font-size:clamp(1.4rem,3vw,2rem);margin-bottom:.75rem;">
+
+        {{ product.name|default:"Dress Floral Cantik Anak" }}
+
+      </h1>
+
+
+
+      <!-- Rating -->
+
+      <div class="d-flex align-items-center gap-2 mb-3">
+
+        <div class="d-flex gap-1">
+
+          {% for s in "12345"|make_list %}
+
+          <i class="bi bi-star-fill" style="color:#f59e0b;"></i>
+
+          {% endfor %}
+
+        </div>
+
+        <span style="font-family:var(--font-display);font-weight:700;">4.8</span>
+
+        <span style="color:var(--clr-text-light);font-size:.9rem;">(124 ulasan)</span>
+
+        <span style="color:var(--clr-text-light);font-size:.9rem;">·</span>
+
+        <span style="color:var(--clr-primary);font-size:.9rem;font-weight:600;">540 terjual</span>
+
+      </div>
+
+
+
+      <!-- Price -->
+
+      <div class="mb-4 p-3 rounded-3" style="background:var(--clr-primary-light);">
+
+        <div style="font-size:.85rem;color:var(--clr-text-light);text-decoration:line-through;margin-bottom:.25rem;">
+
+          Rp 89.000
+
+        </div>
+
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+
+          <div class="badge-price" style="font-size:1.4rem;">Rp 65.000</div>
+
+          <span class="badge rounded-pill" style="background:var(--clr-accent);font-family:var(--font-display);font-weight:700;">Hemat 27%</span>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Size selector -->
+
+      <div class="mb-4">
+
+        <div class="d-flex align-items-center justify-content-between mb-2">
+
+          <label style="font-family:var(--font-display);font-weight:800;">Pilih Ukuran</label>
+
+          <a href="#" style="font-size:.85rem;color:var(--clr-primary);">Panduan Ukuran</a>
+
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+
+          {% for size in product.sizes %}
+
+          <button type="button" class="btn btn-sm size-btn {% if forloop.first %}active{% endif %} size-option"
+
+            data-size="{{ size }}"
+
+            style="border-radius:var(--radius-sm);border:2px solid var(--clr-gray-200);font-family:var(--font-display);font-weight:700;min-width:44px;">
+
+            {{ size }}
+
+          </button>
+
+          {% endfor %}
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Color selector -->
+
+      <div class="mb-4">
+
+        <label style="font-family:var(--font-display);font-weight:800;display:block;margin-bottom:.6rem;">
+
+          Warna: <span style="font-weight:500;color:var(--clr-text-light);">{{ product.color }}</span>
+
+        </label>
+
+      </div>
+
+
+
+      <!-- Quantity + CTA (desktop) -->
+
+      <div class="desktop-cta">
+
+        {% if not request.user.is_staff and not request.user.is_seller %}
+        <form id="productForm" method="POST" action="{% url 'product_detail' pk=product.id %}">
+
+          {% csrf_token %}
+
+          <input type="hidden" name="qty" id="qtyInput" value="1" />
+
+          <input type="hidden" name="size" id="selectedSize" value="{{ product.sizes.0|default:'' }}" />
+
+          <input type="hidden" name="add_to_cart" value="1" />
+
+          <div class="d-flex align-items-center gap-3 mb-3 flex-wrap">
+
+            <label style="font-family:var(--font-display);font-weight:800;">Jumlah:</label>
+
+            <div class="qty-control">
+
+              <button type="button" class="qty-btn" id="qtyMinus">−</button>
+
+              <span class="qty-display" id="qtyVal">1</span>
+
+              <button type="button" class="qty-btn" id="qtyPlus">+</button>
+
+            </div>
+
+            <span style="font-size:.85rem;color:var(--clr-primary);font-weight:600;">
+              Stok: {{ available_stock }} tersisa
+            </span>
+
+            <span style="font-size:.85rem;color:var(--clr-text-light);">
+              Estimasi pengiriman: {{ estimated_delivery }}
+            </span>
+          </div>
+
+          <div class="d-flex gap-3 flex-wrap">
+            <button type="submit" name="add_to_cart" value="1" class="btn btn-primary-custom btn-lg flex-fill" style="min-width:160px;"{% if is_out_of_stock %} disabled{% endif %}>
+              <i class="bi bi-bag-plus me-2"></i>Tambah ke Keranjang
+            </button>
+
+            <button type="submit" name="buy_now" value="1" class="btn btn-accent btn-lg flex-fill" style="min-width:160px;"{% if is_out_of_stock %} disabled{% endif %}>
+              <i class="bi bi-lightning-charge me-2"></i>Beli Sekarang
+            </button>
+          </div>
+          {% if is_out_of_stock %}
+          <div class="alert alert-warning mt-3 mb-0">Produk ini sedang habis. Silakan cek kembali nanti.</div>
+          {% endif %}
+        </form>
+        {% endif %}
+
+        {% if request.user.is_staff or request.user.is_seller %}
+        <div class="d-flex gap-3 flex-wrap mt-3">
+          <a href="{% url 'seller_edit_product' product.id %}" class="btn btn-warning w-100 fw-bold py-3 rounded-3 text-dark">
+            <i class="bi bi-pencil-square me-2"></i>Edit Produk
+          </a>
+        </div>
+        {% endif %}
+      </div>
+
+
+
+      <!-- Trust badges -->
+
+      <div class="row g-2 mt-4 pt-3" style="border-top:1px solid var(--clr-gray-200);border-bottom:1px solid var(--clr-gray-200);padding-bottom:1.5rem;">
+
+        <div class="col-6 col-md-3 text-center">
+
+          <i class="bi bi-shield-check text-primary-custom" style="font-size:1.4rem;"></i>
+
+          <div style="font-size:.75rem;font-family:var(--font-display);font-weight:700;margin-top:.25rem;">100% Asli</div>
+
+        </div>
+
+        <div class="col-6 col-md-3 text-center">
+
+          <i class="bi bi-truck text-primary-custom" style="font-size:1.4rem;"></i>
+
+          <div style="font-size:.75rem;font-family:var(--font-display);font-weight:700;margin-top:.25rem;">Gratis Ongkir</div>
+
+        </div>
+
+        <div class="col-6 col-md-3 text-center">
+
+          <i class="bi bi-arrow-repeat text-primary-custom" style="font-size:1.4rem;"></i>
+
+          <div style="font-size:.75rem;font-family:var(--font-display);font-weight:700;margin-top:.25rem;">Bisa Retur 7 Hari</div>
+
+        </div>
+
+        <div class="col-6 col-md-3 text-center">
+
+          <i class="bi bi-chat-heart text-primary-custom" style="font-size:1.4rem;"></i>
+
+          <div style="font-size:.75rem;font-family:var(--font-display);font-weight:700;margin-top:.25rem;">Cs Responsif</div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Share buttons -->
+
+      <div class="mt-4" style="padding-top:1.5rem;">
+
+        <label style="font-family:var(--font-display);font-weight:800;display:block;margin-bottom:1rem;">
+
+          Bagikan Produk Ini
+
+        </label>
+
+        <div class="d-flex gap-2 flex-wrap">
+
+          <a href="https://wa.me/6285815846696?text=Halo%2C%20saya%20tertarik%20dengan%20produk%20ini%3A%20{{ product.name }}%20-%20{{ request.build_absolute_uri }}" target="_blank" class="btn btn-sm" style="background:#25D366;color:#fff;border-radius:var(--radius-md);">
+
+            <i class="bi bi-whatsapp me-1"></i> WhatsApp
+
+          </a>
+
+          <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank" class="btn btn-sm" style="background:#4267B2;color:#fff;border-radius:var(--radius-md);">
+
+            <i class="bi bi-facebook me-1"></i> Facebook
+
+          </a>
+
+          <a href="https://twitter.com/intent/tweet?text=Lihat%20produk%20{{ product.name }}%20di%20Ananda%20Kids&url={{ request.build_absolute_uri }}" target="_blank" class="btn btn-sm" style="background:#1DA1F2;color:#fff;border-radius:var(--radius-md);">
+
+            <i class="bi bi-twitter me-1"></i> Twitter
+
+          </a>
+
+          <button type="button" class="btn btn-sm" style="background:var(--clr-primary);color:#fff;border-radius:var(--radius-md);" onclick="navigator.clipboard.writeText(window.location.href);alert('Link disalin!');">
+
+            <i class="bi bi-link-45deg me-1"></i> Salin Link
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- ===== Description / Reviews Tabs ===== -->
+
+  <div class="mt-5">
+
+    <ul class="nav detail-tab border-bottom mb-4" id="detailTab">
+
+      <li class="nav-item">
+
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#desc">Deskripsi</button>
+
+      </li>
+
+      <li class="nav-item">
+
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#spec">Spesifikasi</button>
+
+      </li>
+
+      <li class="nav-item">
+
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#reviews">
+
+          Ulasan <span class="badge rounded-pill ms-1" style="background:var(--clr-primary);font-size:.7rem;">124</span>
+
+        </button>
+
+      </li>
+
+    </ul>
+
+
+
+    <div class="tab-content">
+
+      <!-- Deskripsi -->
+
+      <div class="tab-pane fade show active" id="desc">
+
+        <div style="font-family:var(--font-body);color:var(--clr-text-light);line-height:1.8;max-width:680px;">
+
+          {{ product.description|default:"Dress Floral Cantik Anak ini hadir dengan desain yang ceria dan warna-warna cerah yang disukai anak-anak. Dibuat dari bahan katun premium yang lembut di kulit, sehingga nyaman dipakai seharian. Cocok untuk berbagai aktivitas, mulai dari sekolah hingga acara keluarga." }}
+
+          <ul class="mt-3" style="padding-left:1.2rem;">
+
+            <li class="mb-1">Bahan: 100% Katun Premium</li>
+
+            <li class="mb-1">Motif bunga-bunga modern</li>
+
+            <li class="mb-1">Tali bahu dapat disesuaikan</li>
+
+            <li class="mb-1">Aman untuk kulit sensitif anak</li>
+
+            <li class="mb-1">Tidak mudah luntur, tahan cuci berulang</li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Spesifikasi -->
+
+      <div class="tab-pane fade" id="spec">
+
+        <div class="table-responsive" style="max-width:500px;">
+
+          <table class="table table-bordered" style="font-family:var(--font-body);font-size:.9rem;">
+
+            <tbody>
+
+              <tr><th style="background:var(--clr-gray-100);font-family:var(--font-display);">Bahan</th><td>100% Katun</td></tr>
+
+              <tr><th style="background:var(--clr-gray-100);font-family:var(--font-display);">Berat</th><td>180 gram</td></tr>
+
+              <tr><th style="background:var(--clr-gray-100);font-family:var(--font-display);">Ukuran</th><td>{{ size_specs.ukuran }}</td></tr>
+
+              <tr><th style="background:var(--clr-gray-100);font-family:var(--font-display);">Umur</th><td>{{ size_specs.umur }}</td></tr>
+
+              <tr><th style="background:var(--clr-gray-100);font-family:var(--font-display);">Lingkar Dada</th><td>{{ size_specs.lingkar_dada }}</td></tr>
+
+              <tr><th style="background:var(--clr-gray-100);font-family:var(--font-display);">Panjang Badan</th><td>{{ size_specs.panjang_badan }}</td></tr>
+
+              <tr><th style="background:var(--clr-gray-100);font-family:var(--font-display);">Warna</th><td>{{ product.color }}</td></tr>
+
+              <tr><th style="background:var(--clr-gray-100);font-family:var(--font-display);">Perawatan</th><td>Cuci mesin maks. 30°C</td></tr>
+
+              <tr><th style="background:var(--clr-gray-100);font-family:var(--font-display);">Buatan</th><td>Purbalingga, Indonesia</td></tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Reviews -->
+
+      <div class="tab-pane fade" id="reviews">
+
+        <div class="row g-4">
+
+          <!-- Rating summary -->
+
+          <div class="col-md-3 text-center">
+
+            <div style="font-family:var(--font-display);font-size:4rem;font-weight:900;color:var(--clr-text);line-height:1;">4.8</div>
+
+            <div class="d-flex justify-content-center gap-1 my-1">
+
+              {% for s in "12345"|make_list %}<i class="bi bi-star-fill" style="color:#f59e0b;"></i>{% endfor %}
+
+            </div>
+
+            <div style="font-size:.85rem;color:var(--clr-text-light);">124 ulasan</div>
+
+          </div>
+
+          <!-- Review list -->
+
+          <div class="col-md-9">
+
+            {% if user.is_authenticated %}
+
+            {% if can_review %}
+
+            <div class="card mb-3 p-3">
+
+              <form method="POST" action="{% url 'product_detail' pk=product.id %}">
+
+                {% csrf_token %}
+
+                {{ review_form.rating.label_tag }}
+
+                {{ review_form.rating }}
+
+                <div class="mt-2">{{ review_form.komentar }}</div>
+
+                <input type="hidden" name="submit_review" value="1" />
+
+                <div class="mt-2 d-flex justify-content-end">
+
+                  <button class="btn btn-primary btn-sm" type="submit">Kirim Ulasan</button>
+
+                </div>
+
+              </form>
+
+            </div>
+
+            {% elif already_reviewed %}
+
+            <div class="alert alert-info">Anda sudah memberi ulasan untuk produk ini.</div>
+
+            {% else %}
+
+            <div class="alert alert-secondary">Anda dapat memberi ulasan setelah pesanan diterima.</div>
+
+            {% endif %}
+
+          {% else %}
+
+            <div class="alert alert-secondary">Silakan <a href="{% url 'login' %}">masuk</a> untuk memberi ulasan.</div>
+
+            {% endif %}
+
+            {% for review in reviews %}
+
+            <div class="review-card">
+
+              <div class="d-flex align-items-start gap-3">
+
+                <div style="width:40px;height:40px;border-radius:50%;background:var(--clr-primary);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-display);font-weight:800;flex-shrink:0;">
+
+                  {{ review.user.email|slice:":2"|upper }}
+
+                </div>
+
+                <div class="flex-fill">
+
+                  <div class="d-flex align-items-center gap-2 flex-wrap">
+
+                    <strong style="font-family:var(--font-display);">{{ review.user.email }}</strong>
+
+                    <div class="d-flex gap-1">
+
+                      {% for i in "12345"|make_list %}
+
+                        {% if forloop.counter <= review.rating %}
+
+                          <i class="bi bi-star-fill" style="color:#f59e0b;font-size:.75rem;"></i>
+
+                        {% else %}
+
+                          <i class="bi bi-star" style="color:#d1d5db;font-size:.75rem;"></i>
+
+                        {% endif %}
+
+                      {% endfor %}
+
+                    </div>
+
+                    <span style="font-size:.8rem;color:var(--clr-text-light);">{{ review.created_at|timesince }} lalu</span>
+
+                  </div>
+
+                  <p style="font-size:.9rem;color:var(--clr-text-light);margin:.4rem 0 0;">
+
+                    {{ review.komentar|default:'(Tidak ada komentar)' }}
+
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="review-card">
+
+              <div class="text-muted">Belum ada ulasan untuk produk ini.</div>
+
+            </div>
+
+            {% endfor %}
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+</div>
+
+
+
+<!-- ===== Mobile sticky CTA ===== -->
+
+{% if not request.user.is_staff and not request.user.is_seller %}
+<div class="sticky-cta-mobile">
+
+  <div class="d-flex gap-2">
+
+    <button class="btn btn-outline-primary-custom btn-sm flex-fill" type="button" onclick="submitProductForm(false)"{% if is_out_of_stock %} disabled{% endif %}>
+
+      <i class="bi bi-bag-plus me-1"></i>Keranjang
+
+    </button>
+
+    <button class="btn btn-accent btn-sm flex-fill" type="button" onclick="submitProductForm(true)"{% if is_out_of_stock %} disabled{% endif %}>
+
+      <i class="bi bi-lightning-charge me-1"></i>Beli Sekarang
+
+    </button>
+
+  </div>
+
+  {% if is_out_of_stock %}
+  <div class="mt-2 text-center text-warning" style="font-size:.9rem;">Produk ini sedang habis. Silakan cek kembali nanti.</div>
+  {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}
+
+
+
+{% block extra_js %}
+
+<script>
+
+  // Quantity control
+
+  let qty = 1;
+
+  const qtyVal = document.getElementById('qtyVal');
+
+  const qtyInput = document.getElementById('qtyInput');
+
+  const selectedSize = document.getElementById('selectedSize');
+
+  const qtyPlus = document.getElementById('qtyPlus');
+
+  const qtyMinus = document.getElementById('qtyMinus');
+
+
+
+  if (qtyPlus && qtyMinus && qtyVal && qtyInput) {
+
+    qtyPlus.addEventListener('click', () => {
+
+      qty++;
+
+      qtyVal.textContent = qty;
+
+      qtyInput.value = qty;
+
+    });
+
+    qtyMinus.addEventListener('click', () => {
+
+      if (qty > 1) {
+
+        qty--;
+
+        qtyVal.textContent = qty;
+
+        qtyInput.value = qty;
+
+      }
+
+    });
+
+  }
+
+
+
+  // Size buttons
+
+  document.querySelectorAll('.size-option').forEach(btn => {
+
+    btn.addEventListener('click', function() {
+
+      document.querySelectorAll('.size-option').forEach(b => b.classList.remove('active'));
+
+      this.classList.add('active');
+
+      if (selectedSize) {
+
+        selectedSize.value = this.dataset.size;
+
+      }
+
+    });
+
+  });
+
+
+
+  // Wishlist toggle
+
+  const wishlistBtn = document.getElementById('wishlistBtn');
+
+  wishlistBtn && wishlistBtn.addEventListener('click', function() {
+
+    const icon = this.querySelector('i');
+
+    icon.classList.toggle('bi-heart');
+
+    icon.classList.toggle('bi-heart-fill');
+
+    icon.style.color = icon.classList.contains('bi-heart-fill') ? 'var(--clr-accent)' : '';
+
+  });
+
+  // Shopee-style thumbnail image swap removed; using Swiper instead
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<script>
+  const productGalleryThumbs = new Swiper('.product-gallery-thumbs', {
+    spaceBetween: 8,
+    slidesPerView: 'auto',
+    watchSlidesProgress: true,
+    watchSlidesVisibility: true,
+    slideToClickedSlide: true,
+  });
+
+  const productGalleryMain = new Swiper('.product-gallery-swiper', {
+    spaceBetween: 10,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    thumbs: {
+      swiper: productGalleryThumbs,
+    },
+  });
+</script>
+
+<script>
+
+  function submitProductForm(buyNow=false) {
+
+    const form = document.getElementById('productForm') || document.querySelector('.desktop-cta form');
+
+    if (!form) {
+
+      alert('Form produk tidak ditemukan.');
+
+      return;
+
+    }
+
+
+
+    let addToCartInput = form.querySelector('input[name="add_to_cart"]');
+
+    if (!addToCartInput) {
+
+      addToCartInput = document.createElement('input');
+
+      addToCartInput.type = 'hidden';
+
+      addToCartInput.name = 'add_to_cart';
+
+      form.appendChild(addToCartInput);
+
+    }
+
+    addToCartInput.value = '1';
+
+
+
+    if (buyNow) {
+
+      let input = form.querySelector('input[name="buy_now"]');
+
+      if (!input) {
+
+        input = document.createElement('input');
+
+        input.type = 'hidden';
+
+        input.name = 'buy_now';
+
+        input.value = '1';
+
+        form.appendChild(input);
+
+      } else {
+
+        input.value = '1';
+
+      }
+
+    } else {
+
+      const existing = form.querySelector('input[name="buy_now"]');
+
+      if (existing) existing.remove();
+
+    }
+
+    form.submit();
+
+  }
+
+</script>
+
+{% endblock %}

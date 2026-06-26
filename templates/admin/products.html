@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Kelola Produk{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}">Admin</a></li>
+      <li class="breadcrumb-item active">Produk</li>
+    </ol>
+  </nav>
+
+  <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-primary-custom mb-4">← Kembali</a>
+
+  <div class="mb-4">
+    <h1 class="section-title" style="margin: 0;">📦 Kelola Produk</h1>
+  </div>
+
+  <table class="table table-striped">
+    <thead class="table-light">
+      <tr>
+        <th>Nama Produk</th>
+        <th>Kategori</th>
+        <th>Harga Eceran</th>
+        <th>Harga Grosir</th>
+        <th>Status</th>
+        <th>Stok</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for product in products %}
+      <tr>
+        <td><strong>{{ product.name }}</strong></td>
+        <td>{{ product.get_category_display }}</td>
+        <td>Rp{{ product.harga_eceran|intcomma }}</td>
+        <td>Rp{{ product.harga_grosir|intcomma }}</td>
+        <td>
+         {% if product.is_active %}
+<span class="badge" style="background: #10b981; color: #fff;">
+{% else %}
+<span class="badge" style="background: #ef4444; color: #fff;">
+{% endif %}
+            {% if product.is_active %}Aktif{% else %}Nonaktif{% endif %}
+          </span>
+        </td>
+        <td>{{ product.stock }}</td>
+        <td>
+          <a href="{% url 'product_detail' product.id %}" class="btn btn-sm btn-info" target="_blank">
+            <i class="bi bi-eye"></i>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

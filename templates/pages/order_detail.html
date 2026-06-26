@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}Detail Pesanan #{{ order.id }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <!-- Header -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+      <h1 class="mb-0">Detail Pesanan #{{ order.id }}</h1>
+      <p class="text-muted small mt-1">
+        <a href="{% url 'dashboard' %}" style="color: var(--clr-primary);">← Kembali ke Dashboard</a>
+      </p>
+    </div>
+    <div>
+      <a href="{% url 'tracking_pesanan' order.id %}" class="btn btn-outline-primary">
+        <span class="me-2">📍</span>Lacak Pesanan
+      </a>
+    </div>
+  </div>
+
+  <!-- Order Info -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <div class="card-custom p-4">
+        <h5 class="mb-3">Info Pesanan</h5>
+        <div class="row">
+          <div class="col-6">
+            <div class="small text-muted">ID Pesanan</div>
+            <div class="fw-600">#{{ order.id }}</div>
+          </div>
+          <div class="col-6">
+            <div class="small text-muted">Status</div>
+            <div>
+            <span class="badge 
+  {% if order.status == 'pending' %}bg-warning text-dark
+  {% elif order.status == 'confirmed' %}bg-primary
+  {% elif order.status == 'cancelled' %}bg-danger
+  {% else %}bg-secondary{% endif %}">
+  {{ order.get_status_display|default:order.status }}
+</span>
+            </div>
+          </div>
+          <div class="col-6 mt-3">
+            <div class="small text-muted">Tanggal Pesanan</div>
+            <div class="small">{{ order.created_at|date:"d M Y H:i" }}</div>
+          </div>
+          <div class="col-6 mt-3">
+            <div class="small text-muted">Metode Pembayaran</div>
+            <div class="small text-capitalize">{{ order.metode_bayar|default:"COD" }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shipping Info -->
+    <div class="col-md-6">
+      <div class="card-custom p-4">
+        <h5 class="mb-3">Alamat Pengiriman</h5>
+        <div class="small">{{ order.shipping_address|default:"Belum tersimpan" }}</div>
+        {% if order.resi_number %}
+        <div class="mt-3">
+          <div class="small text-muted">Nomor Resi</div>
+          <div class="fw-600">{{ order.resi_number }}</div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Items Ordered -->
+  <div class="card-custom p-4 mb-4">
+    <h5 class="mb-3">Item Pesanan</h5>
+    
+    {% if all_items %}
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead style="background: var(--clr-gray-100);">
+          <tr>
+            <th class="py-2">Produk</th>
+            <th class="py-2">Harga</th>
+            <th class="py-2">Qty</th>
+            <th class="py-2">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in all_items %}
+          <tr>
+            <td class="py-3">
+              <div class="fw-600">{{ item.product.name }}</div>
+              <div class="small text-muted">{{ item.product.category }}</div>
+            </td>
+            <td class="py-3 small">Rp {{ item.price|floatformat:0 }}</td>
+            <td class="py-3 small">{{ item.quantity }}</td>
+            <td class="py-3 fw-600">Rp {{ item.price|mul:item.quantity|floatformat:0 }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info">
+      <i class="bi bi-info-circle me-2"></i>Tidak ada item di pesanan ini.
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Ringkasan Pesanan -->
+  <div class="row">
+    <div class="col-md-6 offset-md-6">
+      <div class="card-custom p-4" style="background: var(--clr-primary-light);">
+        <h5 class="mb-3">Total Pesanan</h5>
+        <div class="d-flex justify-content-between mb-2 pb-2 border-bottom">
+          <span>Subtotal:</span>
+          <span class="fw-600">Rp {{ total_subtotal|floatformat:0 }}</span>
+        </div>
+        <div class="d-flex justify-content-between mb-2 pb-2 border-bottom">
+          <span>Ongkir:</span>
+          <span class="fw-600">Rp {{ shipping_cost|floatformat:0 }}</span>
+        </div>
+        <div class="d-flex justify-content-between mb-3 pb-3 border-bottom">
+          <span>Biaya Layanan:</span>
+          <span class="fw-600">Rp {{ service_fee|floatformat:0 }}</span>
+        </div>
+        <div class="d-flex justify-content-between">
+          <span class="fw-600">Total:</span>
+          <span class="fw-bold fs-5" style="color: var(--clr-primary);">Rp {{ order.total_price|floatformat:0 }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="mt-4">
+    <a href="{% url 'dashboard' %}" class="btn btn-outline-primary-custom">
+      <i class="bi bi-arrow-left me-2"></i>Kembali ke Dashboard
+    </a>
+  </div>
+</div>
+
+{% endblock %}

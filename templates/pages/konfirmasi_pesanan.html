@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Konfirmasi Pesanan{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+      <div class="card p-4 shadow-sm">
+        <div class="mb-3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" fill="green" class="bi bi-check-circle" viewBox="0 0 16 16">
+            <path d="M8 15A7 7 0 1 0 8 1a7 7 0 0 0 0 14z"/>
+            <path d="M10.97 5.97a.235.235 0 0 0-.02-.022L7.477 9.42 5.384 7.328a.75.75 0 1 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.922-4.02a.75.75 0 1 0-1.002-1.02z"/>
+          </svg>
+        </div>
+        <h3 class="mb-1">Pesanan Berhasil Dibuat</h3>
+        <p class="text-muted">Nomor Pesanan: <strong class="text-primary">#{{ order.id }}</strong></p>
+
+        <hr>
+        <h5>Ringkasan Pesanan</h5>
+        <ul class="list-group mb-3">
+          {% for item in order.items.all %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold">{{ item.product.name }}</div>
+                <small class="text-muted">Qty: {{ item.quantity }}</small>
+              </div>
+              <div class="text-end">Rp {{ item.price|floatformat:0 }}</div>
+            </li>
+          {% endfor %}
+        </ul>
+
+        <p><strong>Metode Pembayaran:</strong> {{ payment_method|default:'Tidak Diketahui' }}</p>
+
+        <div class="d-flex justify-content-center gap-2">
+          <a href="{% url 'pesanan_saya' %}" class="btn btn-primary">Lihat Pesanan Saya</a>
+          <a href="https://wa.me/{{ whatsapp_number }}?text={{ whatsapp_message|urlencode }}" class="btn btn-outline-success">Chat via WhatsApp</a>
+          <a href="{% url 'products' %}" class="btn btn-outline-secondary">Kembali Belanja</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

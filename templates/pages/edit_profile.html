@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}Edit Profil{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex align-items-center mb-4">
+    <h1 class="mb-0">Edit Profil</h1>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card-custom p-4">
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {% for error in form.non_field_errors %}
+              <p>{{ error }}</p>
+            {% endfor %}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endif %}
+
+        <form method="POST" class="needs-validation" novalidate>
+          {% csrf_token %}
+
+          <!-- Full Name -->
+          <div class="mb-3">
+            <label for="{{ form.full_name.id_for_label }}" class="form-label fw-600">Nama Lengkap</label>
+            <input 
+              type="text" 
+              class="form-control {% if form.full_name.errors %}is-invalid{% endif %}"
+              id="{{ form.full_name.id_for_label }}"
+              name="full_name"
+              value="{{ form.full_name.value|default:'' }}"
+              placeholder="Masukkan nama lengkap"
+              required
+            />
+            {% if form.full_name.errors %}
+              <div class="invalid-feedback d-block">
+                {% for error in form.full_name.errors %}{{ error }}{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Phone Number -->
+          <div class="mb-3">
+            <label for="{{ form.phone_number.id_for_label }}" class="form-label fw-600">No. HP</label>
+            <input 
+              type="tel"
+              class="form-control {% if form.phone_number.errors %}is-invalid{% endif %}"
+              id="{{ form.phone_number.id_for_label }}"
+              name="phone_number"
+              value="{{ form.phone_number.value|default:'' }}"
+              placeholder="08xxxxxxxxx"
+            />
+            {% if form.phone_number.errors %}
+              <div class="invalid-feedback d-block">
+                {% for error in form.phone_number.errors %}{{ error }}{% endfor %}
+              </div>
+            {% endif %}
+            <small class="text-muted">Format: 08xxxxxxxxx</small>
+          </div>
+
+          <!-- Gender -->
+          <div class="mb-3">
+            <label for="{{ form.gender.id_for_label }}" class="form-label fw-600">Jenis Kelamin</label>
+            <select 
+              class="form-select {% if form.gender.errors %}is-invalid{% endif %}"
+              id="{{ form.gender.id_for_label }}"
+              name="gender"
+            >
+              <option value="">-- Pilih Jenis Kelamin --</option>
+              <option value="male" {% if form.gender.value == 'male' %}selected{% endif %}>Laki-laki</option>
+              <option value="female" {% if form.gender.value == 'female' %}selected{% endif %}>Perempuan</option>
+              <option value="other" {% if form.gender.value == 'other' %}selected{% endif %}>Lainnya</option>
+            </select>
+            {% if form.gender.errors %}
+              <div class="invalid-feedback d-block">
+                {% for error in form.gender.errors %}{{ error }}{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Date of Birth -->
+          <div class="mb-3">
+            <label for="{{ form.date_of_birth.id_for_label }}" class="form-label fw-600">Tanggal Lahir</label>
+            <input 
+              type="date"
+              class="form-control {% if form.date_of_birth.errors %}is-invalid{% endif %}"
+              id="{{ form.date_of_birth.id_for_label }}"
+              name="date_of_birth"
+              value="{{ form.date_of_birth.value|date:'Y-m-d'|default:'' }}"
+            />
+            {% if form.date_of_birth.errors %}
+              <div class="invalid-feedback d-block">
+                {% for error in form.date_of_birth.errors %}{{ error }}{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Email (Read-only) -->
+          <div class="mb-4">
+            <label for="email" class="form-label fw-600">Email</label>
+            <input 
+              type="email"
+              class="form-control"
+              id="email"
+              value="{{ user.email }}"
+              disabled
+            />
+            <small class="text-muted">Email tidak bisa diubah. Hubungi support untuk mengubah email.</small>
+          </div>
+
+          <!-- Buttons -->
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary-custom w-100">
+              <i class="bi bi-check-circle me-2"></i>Simpan Perubahan
+            </button>
+            <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary w-100">Batal</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .form-control:focus,
+  .form-select:focus {
+    border-color: var(--clr-primary);
+    box-shadow: 0 0 0 0.2rem rgba(255, 107, 200, 0.15);
+  }
+  .btn-primary-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 200, 0.3);
+  }
+</style>
+{% endblock %}

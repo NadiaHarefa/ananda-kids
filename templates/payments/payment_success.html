@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Pembayaran Berhasil{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <!-- Animasi Sukses -->
+      <div class="text-center mb-4">
+        <div style="font-size: 80px; animation: scaleIn 0.5s ease-in-out;">✅</div>
+      </div>
+
+      <!-- Pesan Sukses -->
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>Pembayaran Berhasil!</strong>
+        <p>Terima kasih telah melakukan pembayaran. Pesanan Anda sedang diproses.</p>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+
+      <!-- Payment Details -->
+      <div class="card mb-4">
+        <div class="card-header bg-success text-white">
+          <h5 class="mb-0">📋 Detail Pembayaran</h5>
+        </div>
+        <div class="card-body">
+          <div class="row mb-3">
+            <div class="col-6">
+              <strong>ID Transaksi:</strong><br>
+              <code style="font-size: 12px;">{{ payment.id }}</code>
+            </div>
+            <div class="col-6 text-end">
+              <strong>Tanggal:</strong><br>
+              {{ payment.paid_at|date:"d M Y H:i" }}
+            </div>
+          </div>
+          
+          <hr />
+          
+          <div class="row mb-2">
+            <div class="col-6">Metode Pembayaran:</div>
+            <div class="col-6 text-end"><strong>{{ payment.get_method_display }}</strong></div>
+          </div>
+          <div class="row mb-2">
+            <div class="col-6">Status Pembayaran:</div>
+            <div class="col-6 text-end">
+              <span class="badge bg-success">{{ payment.get_status_display }}</span>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-6">Jumlah Pembayaran:</div>
+            <div class="col-6 text-end"><strong style="font-size: 20px; color: #27ae60;">Rp {{ payment.amount|intcomma }}</strong></div>
+          </div>
+
+          {% if payment.order %}
+          <hr />
+          <div class="row mb-2">
+            <div class="col-6">No. Pesanan:</div>
+            <div class="col-6 text-end"><strong>{{ payment.order.order_number }}</strong></div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Next Steps -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h6 class="mb-0">🚀 Langkah Selanjutnya</h6>
+        </div>
+        <div class="card-body">
+          <div class="timeline">
+            <div class="timeline-item mb-3">
+              <div style="display: flex; gap: 15px;">
+                <div style="width: 40px; height: 40px; background: #27ae60; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; flex-shrink: 0;">✓</div>
+                <div>
+                  <h6 class="mb-1">Pembayaran Dikonfirmasi</h6>
+                  <small class="text-muted">Kami telah menerima pembayaran Anda dengan baik</small>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item mb-3">
+              <div style="display: flex; gap: 15px;">
+                <div style="width: 40px; height: 40px; background: #3498db; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; flex-shrink: 0;">2</div>
+                <div>
+                  <h6 class="mb-1">Pesanan Diproses</h6>
+                  <small class="text-muted">Tim kami akan segera mempersiapkan pesanan Anda (1-2 jam)</small>
+                </div>
+              </div>
+            </div>
+            <div class="timeline-item mb-3">
+              <div style="display: flex; gap: 15px;">
+                <div style="width: 40px; height: 40px; background: #3498db; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; flex-shrink: 0;">3</div>
+                <div>
+                  <h6 class="mb-1">Dikirim</h6>
+                  <small class="text-muted">Paket akan segera dikirim ke alamat tujuan (1-2 hari kerja)</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="d-flex gap-2 mb-4">
+        <a href="{% url 'home' %}" class="btn btn-outline-primary flex-grow-1">Kembali ke Beranda</a>
+        <a href="{% url 'payment_history' %}" class="btn btn-primary flex-grow-1">Lihat Riwayat Pembayaran</a>
+      </div>
+
+      <!-- Support Info -->
+      <div class="alert alert-info">
+        <strong>💡 Perlu Bantuan?</strong>
+        <p class="mb-0">Jika ada pertanyaan atau masalah, hubungi kami di support@anandakids.com atau chat dengan layanan pelanggan kami.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes scaleIn {
+    0% {
+      transform: scale(0);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .timeline-item {
+    padding-bottom: 10px;
+    border-left: 2px solid #e0e0e0;
+    margin-left: 19px;
+    padding-left: 15px;
+  }
+
+  .timeline-item:last-child {
+    border-left: none;
+  }
+</style>
+{% endblock %}

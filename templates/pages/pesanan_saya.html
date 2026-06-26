@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Pesanan Saya{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h4">Pesanan Saya</h1>
+  </div>
+
+  {% if orders and orders|length > 0 %}
+    <div class="row">
+      {% for order in orders %}
+        <div class="col-md-6 mb-3">
+          <div class="card shadow-sm">
+            <div class="row g-0">
+              <div class="col-4 d-flex align-items-center justify-content-center p-2">
+                {% with first_item=order.items.all|first %}
+                  {% if first_item and first_item.product and first_item.product.image %}
+                    <img src="{{ first_item.product.image.url }}" class="img-fluid rounded" alt="{{ first_item.product.name }}">
+                  {% else %}
+                    <img src="https://via.placeholder.com/150x150?text=No+Image" class="img-fluid rounded" alt="no-image">
+                  {% endif %}
+                {% endwith %}
+              </div>
+              <div class="col-8">
+                <div class="card-body">
+                  <h5 class="card-title mb-1">Nomor: <span class="text-primary">#{{ order.id }}</span></h5>
+                  <p class="mb-1 text-muted small">{{ order.created_at|date:"d M Y H:i" }}</p>
+                  <p class="mb-1"><strong>Status:</strong>
+                    <span class="badge bg-secondary text-white">{{ order.get_status_display|default:order.status }}</span>
+                  </p>
+                  <p class="mb-2"><strong>Total:</strong> <span class="fw-bold">Rp {{ order.total_price|floatformat:0 }}</span></p>
+
+                  <div class="d-flex gap-2">
+                    <a href="{% url 'order_detail' order.id %}" class="btn btn-sm btn-primary">Lihat Detail</a>
+                    <a href="{% url 'tracking_pesanan' order.id %}" class="btn btn-sm btn-outline-secondary">Tracking</a>
+                    {% if order.status == 'completed' or order.status == 'selesai' %}
+                      <a href="{% url 'beri_ulasan' order.id %}" class="btn btn-sm btn-success">Beri Ulasan</a>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="text-center py-5">
+      <img src="https://via.placeholder.com/400x250?text=Belum+Ada+Pesanan" class="img-fluid mb-3" alt="no-orders">
+      <h4>Belum ada pesanan</h4>
+      <p class="text-muted">Kamu belum melakukan pembelian. Yuk mulai belanja sekarang.</p>
+      <a href="{% url 'products' %}" class="btn btn-primary">Mulai Belanja</a>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}

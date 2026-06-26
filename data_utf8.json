@@ -1,0 +1,1617 @@
+[
+{
+  "model": "sessions.session",
+  "pk": "27thumpmtjsp746e80w7di3kyd6ux6i5",
+  "fields": {
+    "session_data": "eyJjYXJ0Ijp7IjEiOnsicXR5IjoxLCJzaXplIjoiMlQifX19:1wbVku:i9yic5KXthFIiVVxz4FJn3IZGEuvH3TFI0XJ5YRI87I",
+    "expire_date": "2026-07-06T03:55:28.539Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "2mwbvaps45k36zytav33pnzj7g353gzl",
+  "fields": {
+    "session_data": "eyJnb29nbGUtb2F1dGgyX3N0YXRlIjoiVWtRMGFWbm91b0xvZXVvV0RxS0dvemdkeGswUVBiT2IifQ:1wbE2C:vDy6EQRvLnJRZlHuUrW1qk2-LahwSgMlCd5xQojhIlU",
+    "expire_date": "2026-07-05T09:00:08.338Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "2tntabzrvariu604puldtvcfp107ekx4",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2hCGAgWX7j0DGZipVA0kpV0Z765NutDtf-_9l4i4rSVunZc4kzgLJ06_W8L84LoDumO9NZlbXZc5yV2RB-3y2oifl8P9OyjYy7fmQWWjVbAaAo-cR-VQKwJtcgDvlYWkwVF2fpiI0oRojbEKIQCzByPeH8LdNy8:1wbxqa:U8F9UhT60eDEkf44isFvb8W7LAbLEaQhdNurUJA_q44",
+    "expire_date": "2026-07-07T09:55:12.412Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "9mq2gho8zjndcxo49e65mr6b02iztuo2",
+  "fields": {
+    "session_data": ".eJxVjz9vgzAUxL_Lm1PkZwyx2YJamqFEqtSqI3rYDn-S4BY7Qxvx3YulLFluuLvfSXeDzrnubJ8cXUPPGx8oWCggVJU_jLvxK33pVF1-qv372_frHrGS5aV-PsAGmkg0V2_nZjArkj96LemTnWJgRpo6l2g3hXlok1hJ7qlPamfsubx3HwZ68v1K25RpwZnKOCq7tXrLcuLMIBdaoZQsw5ZjbnQu06Mx7ZEoEyJjhAqtlSjWUU1zgOIGPMpP-IUCN-CHv3iUf8CyLP_PzVN-:1wbXV5:RJoJb-OLVRRg67VAkqHod5L0HDGEsErN1BAqxULU4J8",
+    "expire_date": "2026-07-06T05:47:15.124Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "fvw7mzk18lj0p1fvopudcucb2lmq6mqd",
+  "fields": {
+    "session_data": "eyJnb29nbGUtb2F1dGgyX3N0YXRlIjoiMWxqSnpJV1ZyOFpTb3V6SGhCRFBnVW1YTVpOTW1TVDIifQ:1wbLz1:m4grpymKOiYpAL8hQjzxYs4163xNsIFESxEwn_RwyPg",
+    "expire_date": "2026-07-05T17:29:23.856Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "g3snt4j52a98jsyd93jed63nc7h602l2",
+  "fields": {
+    "session_data": "eyJnb29nbGUtb2F1dGgyX3N0YXRlIjoiV2hhUlpqQnNnOHZQQmVmdXh1cTFyZVFERmZvWkhkcDAifQ:1wbEgR:mN5kM8uaBzaR58LHtRBfetYKcDuD2AJRmUkDBMEfeMQ",
+    "expire_date": "2026-07-05T09:41:43.434Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "hzz1r8qy7cpvw72hgaoaovq15d4z0yco",
+  "fields": {
+    "session_data": ".eJxtjD0PgjAURf_LmwnpK235GN3d3Mlr-xDUQKRlUNL_LiQMmrjc4Z57zwotLbFvl8BzO3howED23Vlydx534G80XqfcTWOcB5vvk_ygIT9Pnh-nY_sj6Cn025sL4ZQUtZZYc8muFIak8CiVq7GqhEYr0XhnqqLz3nZEWiktCGtkrlBtUkdzhGaFYo9nfEGDGYThzZteXiBloP4QSCl9AGInR-w:1wbY5I:yPzvo5CUzW_HFNhZxH64JaSXxJSaJTrB4jlW732y6lA",
+    "expire_date": "2026-07-06T06:24:40.797Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "i6eohz5ubbjgp7k6og8aiyznc6wrfrco",
+  "fields": {
+    "session_data": ".eJxVj8tqwzAURP_lrlNjWQ9H3jXQRaCBdpG1uXpcW01qEUtpSYP_vRZkk80sZuYMzB2GGIezf4l4zWPTp4zZQwdvJ3vL-vhLrGEUjj8f3-86bGm1d5-Hff0KG-gL0V-Tn_vgVoQ_ewbtyU8lcF84DbGyccpzMFWpVI80VYfo_Hn36D4NjJjGlTYGyTlluERuvVFta5FII5cShXR8q4yWvq4bLZkgTkqwlkklyFnNZFuvoxbnDN0dRJFLvkHHNpDCXzkKy7L8A1R7VK4:1wbY5n:Xn6EY_eMaWrVHrJ2JREwtTiKAfTO6MrEWsIeI9VvWdk",
+    "expire_date": "2026-07-06T06:25:11.842Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "law0b1kcqi9xbkw2holj8nvxswtvvwpr",
+  "fields": {
+    "session_data": "eyJnb29nbGUtb2F1dGgyX3N0YXRlIjoiM2ZJTUJmUXBpeW5udWJWM0FiNmJVeW5CQUlmTGFrUW4ifQ:1wbWYl:hA5aK-ONh6p-MnflopWgoqPJImjDe5o-k5CHwJbMgxw",
+    "expire_date": "2026-07-06T04:46:59.533Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "lj9evaool0lvh2dxek4h9uxf2dlmk3ti",
+  "fields": {
+    "session_data": "eyJjYXJ0Ijp7IjUiOnsicXR5IjoxLCJzaXplIjoiMjRjbSJ9fX0:1wbxxL:Sg5R2CkUQ1wH74L4LFvnc9TCd2ucWZ9Upi1dzDCKnyU",
+    "expire_date": "2026-07-07T10:02:11.891Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "lmd2vf9tszlokhpry34sxxbetjgi8li9",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2hAoBQaX7j0DGYZBqoYmpV0Z765NutDtf-_9l4i4rTVunZc4ZXEWVpx-t4T04LaDfMd2myXNbV2mJHdFHrTL65z5eTncv4OKvX7rZHMZIACQ06aoQKB4VMkZTC44yIOCkJUpBoL2TGzRe0JdRme0Aa_F-wPVyTct:1wbwyb:MTbOiqZYyM4GkFQJ2nMA3Tij670HVRCPcLd3CiJpmEE",
+    "expire_date": "2026-07-07T08:59:25.397Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "makdlk6vjx22rah4ufuzh06q506qpl78",
+  "fields": {
+    "session_data": ".eJxVjE0OgjAQhe8ya9JMy9AqS_eegQx0KqiBSMtCCXe3JCx085L3963Q8JL6ZokyN4OHGjRC8Ru23D1k3Bt_5_E2qW4a0zy0ap-oo43qOnl5Xo7tH6Dn2Od3MOIrEsOokUqP1grp6myCQTYYyGGoXIlaZ-89c4n2bNieiJBbJy5DO54T1CvQLq_0hloXEIePZDxs2_YFmbBAvg:1wbwCI:Xd0K3W9dxccfl7GkrVHs7O3tXHAuzpxsQzf-ygvsgIg",
+    "expire_date": "2026-07-07T08:09:30.446Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "mgs882vc2s23g8x94w20m2q3s1gov1nu",
+  "fields": {
+    "session_data": ".eJxVjLsOgjAYRt-lsxJaSguOJgxCjAY00Yn8vXBRQpWWwRjfXUhYWL9zzvdFtTF1p7cGRteQ0jpwGu1Qmnyy1yFP5FCkw6U-B7f8Gt0L2bEua09vjDaonItytHooWzUl8XoTIJ-6n4F6QF8bT5reDa3wZsVbqPWORuluv7irgwZsM9Xgh5TFlEDIKilwUEWYAAEIqgA046wiQnOhIuYrwbGgJFKMYs7DGMeY4hD9_voVSms:1wbgiH:GHyYORQS8cPiIqhvJTtStGJWa9voZ_cmEDAdF7oPhFw",
+    "expire_date": "2026-07-06T15:37:29.291Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "n4ospl2nu5koqzwrqeuv6uo5nb3ofogn",
+  "fields": {
+    "session_data": ".eJxVkEEKwjAQRe-StZYkpmnqTkSEqnRRQVyFMR2bYjFiIhXFu9uqC7sa-MP7b5gnqZyrGhw7uAXLtQ8QkExJqy4h849ia4vNnLd7mmV2cS9KZ4qVyNc7MiK6J_TN41XXZYewYXYAc8Jzv_DO1NBo464Y_VIffbXR8jPyWS8f8ha87WDOZAwgMKZCUQQOE6VEnCSMxUDLNJHUHBEgkRIllIymgqOS5sCkStMjF13pz_-pbsAH3biqPv8dOHgBeb0BqExcLw:1wbEkc:Qa6WuXKVG1PBuB0z7KC-xlFU4essP2521sw1Z9a2-P0",
+    "expire_date": "2026-07-05T09:46:02.170Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "nhr2awbvbrit4xz7et0ud2twpu57sebz",
+  "fields": {
+    "session_data": "eyJjYXJ0Ijp7IjMiOnsicXR5IjoxLCJzaXplIjoiWycyVCcifX19:1wbxxK:oV0nk-na8KjFwbJr6pMe9naTQoUHd265oovPBo4JAPc",
+    "expire_date": "2026-07-07T10:02:10.677Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "q2hivw74400ziv71is1qubima7888khl",
+  "fields": {
+    "session_data": ".eJxVjLtOxDAQRf9l6hDJr-xsOtDSgEBCFNBFY3viBKIYYmd5rPLvYGmbbW5xzz33BI6WDO0JdInP_AOtrCCNvwwtwLZVEGIME19FWvMgu5QpF3Q4huXl_vb4_DjfaTkerj-evrER4uu1X8OUGCroitGtiZdu9P-KEJelJffOcyH-jeYQaxfnvIy2LpP6TFP9ED1PN-ftxcFAaSi2daSQTbPvd4wGWRlvdtwLhXtCi6wb5bR1ShgWqHvUpF0jpDdKo1QM2x--vFUE:1wbwzI:a8zj06phwpt1dFhNqG_ak5edphm8BiRH7P57v5SvY7g",
+    "expire_date": "2026-07-07T09:00:08.228Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "ra9tg36tttildxlyfnfevegpctrnmz32",
+  "fields": {
+    "session_data": "eyJjYXJ0Ijp7IjEiOnsicXR5IjoxLCJzaXplIjoiMlQifX19:1wYz5u:ZPe8bnAQy8va9YGvhYnUEAO9dM4TkOVO3miw2K4YvnE",
+    "expire_date": "2026-06-29T04:38:42.850Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "u319gcxxt973k5tsd5k2vuh562b3d615",
+  "fields": {
+    "session_data": "eyJjYXJ0Ijp7IjUiOnsicXR5IjoxLCJzaXplIjoiMjNjbSJ9fX0:1wbxxP:-f0_MteqoNGtya5YZIBF-cHiGo5H1mQLJqtZeSvrqFs",
+    "expire_date": "2026-07-07T10:02:15.549Z"
+  }
+},
+{
+  "model": "axes.accessattempt",
+  "pk": 1,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": null,
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/admin/login/",
+    "attempt_time": "2026-06-22T04:50:13.934Z",
+    "get_data": "next=/admin/\n---------\nnext=/admin/",
+    "post_data": "csrfmiddlewaretoken=QjsSA5kvSA7P97yvyf78NT0NPe7yBhigS1o7aDu3VLvAUOGhXYAsDLA9oZek6LXI\nusername=********************\npassword=********************\nnext=/admin/\n---------\ncsrfmiddlewaretoken=HcD9rDoptmbAziARX6Md3e4HNySwn8tMJUzo1byXwxzlkZIDmPfxT6E3mjZiSC8e\nusername=********************\npassword=********************\nnext=/admin/",
+    "failures_since_start": 2
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 1,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "202401047@student.stikomyos.ac.id",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/oauth/complete/google-oauth2/",
+    "attempt_time": "2026-06-21T09:46:02.151Z",
+    "logout_time": null,
+    "session_hash": "f95058c5ec60058e0945efb4c33ae76f253c57df4f7b9615bfebd933af7e592a"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 2,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "harefanadia9@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-22T04:19:42.606Z",
+    "logout_time": null,
+    "session_hash": "5d71022617921674cce60b93775111ce3fb3121b827601908976d91cd1964e08"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 3,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.124.2 Chrome/148.0.7778.97 Electron/42.2.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "maria@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/register/",
+    "attempt_time": "2026-06-22T04:33:32.096Z",
+    "logout_time": null,
+    "session_hash": "07e054910ce4d8c8ec0514b07436972eb52c2921388efe36869a6b554e0267aa"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 4,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.124.2 Chrome/148.0.7778.97 Electron/42.2.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "gabriella@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/register/",
+    "attempt_time": "2026-06-22T04:48:49.092Z",
+    "logout_time": "2026-06-22T04:54:35.626Z",
+    "session_hash": "1596648ea1651171c7f589f9daf421a4b1c2642e65e901724917080184a659cf"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 5,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.124.2 Chrome/148.0.7778.97 Electron/42.2.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "gabriella@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-22T04:55:33.780Z",
+    "logout_time": "2026-06-23T07:51:04.702Z",
+    "session_hash": "e81f6cbfac2cca6dd1c0195e1ba53e00dc7e4801d8b343525507c0560a86a61f"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 6,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "admin@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/admin/login/",
+    "attempt_time": "2026-06-22T04:58:55.556Z",
+    "logout_time": "2026-06-22T05:08:53.739Z",
+    "session_hash": "17abdc7bcbe0ef803f3745e69358bd5a15308c01ef5cab06aad35d8003ba3640"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 7,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.125.1 Chrome/148.0.7778.97 Electron/42.2.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "seller@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-22T05:08:07.894Z",
+    "logout_time": null,
+    "session_hash": "5a7223e0864e9996a126409481070cb6e9edfdc9a06cc12d8578bf459c5a9c05"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 8,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "seller@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-22T05:09:23.258Z",
+    "logout_time": null,
+    "session_hash": "80db876ec1296563cd17b6b2759b0a923337a8b155769724385865309905134c"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 9,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "admin@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/admin/login/",
+    "attempt_time": "2026-06-22T05:48:23.176Z",
+    "logout_time": "2026-06-22T05:53:01.981Z",
+    "session_hash": "3b4aaddb771e66fe7ad5e3e0b62b9cda3901eb2cffd70527b069aab746b58db7"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 10,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "seller@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-22T05:53:10.030Z",
+    "logout_time": null,
+    "session_hash": "82065c2195a7acb5f560f94c15745a2d61ada66d04e40b863a662755310b9212"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 11,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "noufalhr@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/register/",
+    "attempt_time": "2026-06-22T06:11:18.264Z",
+    "logout_time": "2026-06-23T05:48:07.477Z",
+    "session_hash": "768d7eb946d6364f4bdb240659d414be3854e468a56ec6c7e7e355ae90db5c89"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 12,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0",
+    "ip_address": "127.0.0.1",
+    "username": "gabriella@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-22T06:18:24.386Z",
+    "logout_time": "2026-06-23T09:39:21.741Z",
+    "session_hash": "15340feb83df9e9654bb99c676a1b6c3854c3fdde019d5d5b593557abb569f20"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 13,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "mariaaryananovianti@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/register/",
+    "attempt_time": "2026-06-22T14:49:18.271Z",
+    "logout_time": "2026-06-22T14:49:31.989Z",
+    "session_hash": "c640f6c66304bbcc3005f19709296bbc14e9452000d0a7bd44cbbb51a69e4635"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 14,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "mariaaryananovianti@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-22T14:51:36.953Z",
+    "logout_time": null,
+    "session_hash": "28fbc2446384e2e60a444419cfcf2ae91107a25186309b1a2e6fe2bb8486ecc8"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 15,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "admin@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/admin/login/",
+    "attempt_time": "2026-06-22T15:23:06.253Z",
+    "logout_time": "2026-06-22T15:27:27.580Z",
+    "session_hash": "3f119c2ad9b76f473653b6f67275ffc1553516fa0e923a6e1f5b5290648fd8c0"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 16,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "seller@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-22T15:27:38.731Z",
+    "logout_time": "2026-06-22T15:37:05.370Z",
+    "session_hash": "fe22c75f30950820286fe38c6d40b28867ba1b00ac2618109382089c20a7cbec"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 17,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "mariaaryananovianti@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-22T15:37:29.260Z",
+    "logout_time": null,
+    "session_hash": "3d41c76df141f679e1e8703eb8977f781918cef4c8b074bf72630050b08f5520"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 18,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "admin@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T05:48:43.763Z",
+    "logout_time": "2026-06-23T05:50:08.921Z",
+    "session_hash": "3b91b38982041546ab84d03b9692a5dac515307f91f62e1a57cb51f6377146f5"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 19,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "seller@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T05:50:33.609Z",
+    "logout_time": "2026-06-23T05:51:45.244Z",
+    "session_hash": "4a0f1c54a5db6efcede6269fd2e3e4fa50f664653ff4741f81f8649170139ba3"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 20,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "mariaaryananovianti@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T05:54:04.954Z",
+    "logout_time": "2026-06-23T07:47:24.988Z",
+    "session_hash": "687b9507b2e169b721e6a622b55b70e43554b33e78bd3bb5bac745f9ffc662d5"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 21,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0",
+    "ip_address": "127.0.0.1",
+    "username": "gabriella@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T07:48:54.814Z",
+    "logout_time": "2026-06-23T07:53:21.810Z",
+    "session_hash": "0522188a79c2bb0e4eb57ed4fb8cf75500a8c3ea2f6ba57b0d84bb150a5d1ea8"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 22,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "pelanggan1@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/register/",
+    "attempt_time": "2026-06-23T07:49:28.538Z",
+    "logout_time": null,
+    "session_hash": "597cb884df8f6509b4af82e5bf156c1b719a833d1ebc569a1539deb5f5ddc2c2"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 23,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "dila@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/register/",
+    "attempt_time": "2026-06-23T07:50:28.770Z",
+    "logout_time": null,
+    "session_hash": "d157383f2aed652af124b19a5d58dcfbf64eeb3b28f55e77930f8fa4b06ae4ae"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 24,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "admin@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T08:00:42.185Z",
+    "logout_time": "2026-06-23T08:06:45.571Z",
+    "session_hash": "abee32193529452114f443ebdc720c874b66023e773daabfb1265e1a98ba7811"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 25,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0",
+    "ip_address": "127.0.0.1",
+    "username": "gabriella@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T08:04:59.144Z",
+    "logout_time": "2026-06-23T08:08:35.815Z",
+    "session_hash": "6faa7d54a5b1d50aee567490c2aa148fc1654c007876dba9d096d85c87c62f52"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 26,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "admin@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T08:07:35.771Z",
+    "logout_time": "2026-06-23T08:07:58.310Z",
+    "session_hash": "9dff84ad98a39c9211a613fd02da8803f59233e443885bf9e2a39f0bd01ec778"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 27,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "seller@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T08:08:14.294Z",
+    "logout_time": "2026-06-23T08:08:38.497Z",
+    "session_hash": "3e0e36917e15f31c82427536625eb13a916b6b86622e8c6b40b3d3d5927d1212"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 28,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0",
+    "ip_address": "127.0.0.1",
+    "username": "admin@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T08:09:01.961Z",
+    "logout_time": "2026-06-23T08:14:09.013Z",
+    "session_hash": "16697447b9c8eb5c76a49c11388503d1b6d2f47bf243a61b1b89d4217378cb70"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 29,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "admin@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T08:13:50.233Z",
+    "logout_time": "2026-06-23T08:18:55.638Z",
+    "session_hash": "5925486f2a04b247bfe273e24482c8afbc7a90ab0ec913167e8b59c8a4772da9"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 30,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0",
+    "ip_address": "127.0.0.1",
+    "username": "admin@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T08:14:18.911Z",
+    "logout_time": "2026-06-23T08:15:34.083Z",
+    "session_hash": "5a9e6d4b2457e8ac24331bf923c1e5bb8ef4b4cdc35b8c9d84f89383af30dabf"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 31,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0",
+    "ip_address": "127.0.0.1",
+    "username": "admin@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T08:15:41.482Z",
+    "logout_time": "2026-06-23T08:16:17.568Z",
+    "session_hash": "4ce8f2e0b206350cfb4610f21535eac27f1a2ec112bdf44767af1a5e8c2d1320"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 32,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0",
+    "ip_address": "127.0.0.1",
+    "username": "admin@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T08:16:23.216Z",
+    "logout_time": "2026-06-23T08:16:37.434Z",
+    "session_hash": "37aa5e46b4d45d867c9f031759865075643ef0d9dd1b773444fe9c3a1c64af61"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 33,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0",
+    "ip_address": "127.0.0.1",
+    "username": "admin@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T08:16:42.861Z",
+    "logout_time": "2026-06-23T08:56:35.419Z",
+    "session_hash": "0d0e0a4948ac85ac3e4c2dafbfd9d27297abba282a7c7815428d4f55e73e001e"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 34,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "gabriella@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T08:55:20.906Z",
+    "logout_time": "2026-06-23T09:53:23.283Z",
+    "session_hash": "dcf9092ed71d9939a0defec609dae304131b5e64fdf4932671a1185bfc5933e6"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 35,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "admin@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T08:55:50.240Z",
+    "logout_time": "2026-06-23T08:56:28.585Z",
+    "session_hash": "888d21af343dc2141b77cd34aadda7963875e37c4221fef90a9221fbb93c7350"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 36,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "admin@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T08:56:35.799Z",
+    "logout_time": "2026-06-23T08:58:23.568Z",
+    "session_hash": "7fb85c65d72b0c69c2a916f8e5c8d87df49ac6ed340f17af8c255efa42d9f5be"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 37,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0",
+    "ip_address": "127.0.0.1",
+    "username": "admin@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T08:56:43.611Z",
+    "logout_time": "2026-06-23T08:59:19.235Z",
+    "session_hash": "7a309c056bf8f9c9df9c113281e477eda12e587e978b5061d11c173f058269c9"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 38,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0",
+    "ip_address": "127.0.0.1",
+    "username": "admin@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T08:59:25.385Z",
+    "logout_time": null,
+    "session_hash": "f6286afec24a6ccecf9449116b7cbb4de0ef6063bfdb5afdff4b0a5d73902d87"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 39,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0",
+    "ip_address": "127.0.0.1",
+    "username": "gabriella@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T09:40:28.533Z",
+    "logout_time": "2026-06-23T09:53:22.029Z",
+    "session_hash": "9516382eb6813c0a851d8efeae3ac8035e1b83f29d31f3ec815425f68ad79201"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 40,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "mariaaryananovianti@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T09:52:30.038Z",
+    "logout_time": "2026-06-23T09:53:16.094Z",
+    "session_hash": "e859fba4aacf30afea905845483ccff476874537e4e61d891e425a35368a8179"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 41,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "admin@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T09:53:27.530Z",
+    "logout_time": "2026-06-23T09:55:00.638Z",
+    "session_hash": "b05dd0aa1ac185cb354952e1c03418dd909f0653e840c8ec32361f214a723c65"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 42,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36 Edg/149.0.0.0",
+    "ip_address": "127.0.0.1",
+    "username": "seller@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T09:53:48.285Z",
+    "logout_time": "2026-06-23T10:02:04.377Z",
+    "session_hash": "a5c0e42d603dcc5aeffdcbe41e2d6103eb33ab098fc555e389487de9135b10e1"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 43,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "seller@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T09:54:08.308Z",
+    "logout_time": "2026-06-23T10:02:04.445Z",
+    "session_hash": "b9e56059301166db1b8397ab4681638d82a221adf60f1a8bcca1a2a01bde27ad"
+  }
+},
+{
+  "model": "axes.accesslog",
+  "pk": 44,
+  "fields": {
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+    "ip_address": "127.0.0.1",
+    "username": "seller@gmail.com",
+    "http_accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+    "path_info": "/login/",
+    "attempt_time": "2026-06-23T09:55:12.393Z",
+    "logout_time": null,
+    "session_hash": "ef1cf3d59cf172eb92b43194e41115ab2daa9daccf7403e1431b25035f6dc1da"
+  }
+},
+{
+  "model": "social_django.usersocialauth",
+  "pk": 1,
+  "fields": {
+    "user": 1,
+    "provider": "google-oauth2",
+    "uid": "202401047@student.stikomyos.ac.id",
+    "extra_data": {
+      "auth_time": 1782035162,
+      "expires_in": 3598,
+      "token_type": "Bearer",
+      "access_token": "ya29.a0AT3oNZ9iYAYzaU0UnHlOZcyXrFo4cgTd5reMVVNpiBk0Ztre2JwvZFQXoFeP18oEr_gFp1eIJVIizQExX8Jf-fsEHzdMiX6cLSn3OwVfKiDMcF9-tf3CsDHogltc9dlxL1-SOeT2f-gd7Ezsp-hdqiGAZnVCAkBWPR_P2d__CiByurwaqsqb65Ao_4mxhdFLzHdvzrfz0F2dw8rMHkX3stgUGXMcl7iOztRwdtLXolRex_UvJO00LMb0FzjH1CN9tJae7_-HGLYnI1RvvP7PEi2Z4p8aCgYKAQMSARUSFQHGX2Mi6k1mwTBGMl8kuzYUmGWh2g0290"
+    },
+    "created": "2026-06-21T09:46:02.106Z",
+    "modified": "2026-06-21T09:46:02.117Z"
+  }
+},
+{
+  "model": "users.user",
+  "pk": 1,
+  "fields": {
+    "password": "!FgsVIa1lFqZn4VgQj3mD7RSN1FomsbEySxfF2d9G",
+    "last_login": "2026-06-21T09:46:02.159Z",
+    "is_superuser": false,
+    "email": "202401047@student.stikomyos.ac.id",
+    "full_name": "Nadia Harefa",
+    "phone_number": "",
+    "gender": "",
+    "date_of_birth": null,
+    "is_active": true,
+    "is_staff": false,
+    "is_seller": false,
+    "created_at": "2026-06-21T09:46:02.095Z",
+    "updated_at": "2026-06-21T09:46:02.125Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 2,
+  "fields": {
+    "password": "bcrypt_sha256$$2b$12$ZzbR/t9ggItYPGvw0H6H3equ.hFTwlB4uuafvuJdr3nj27dblR.aO",
+    "last_login": "2026-06-22T04:19:42.613Z",
+    "is_superuser": false,
+    "email": "harefanadia9@gmail.com",
+    "full_name": "Nadia Harefa",
+    "phone_number": "",
+    "gender": "",
+    "date_of_birth": null,
+    "is_active": true,
+    "is_staff": false,
+    "is_seller": false,
+    "created_at": "2026-06-21T17:29:23.728Z",
+    "updated_at": "2026-06-21T17:29:23.728Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 3,
+  "fields": {
+    "password": "bcrypt_sha256$$2b$12$p.g1uC48jGA8Xvcq9Be4TOTB8mmIU2wLmb5t.TjXqnlZk4jW/x.9u",
+    "last_login": "2026-06-22T04:33:32.101Z",
+    "is_superuser": false,
+    "email": "maria@gmail.com",
+    "full_name": "mariaaa",
+    "phone_number": "088278903773",
+    "gender": "",
+    "date_of_birth": null,
+    "is_active": true,
+    "is_staff": false,
+    "is_seller": false,
+    "created_at": "2026-06-22T04:33:32.062Z",
+    "updated_at": "2026-06-22T04:33:32.062Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 4,
+  "fields": {
+    "password": "bcrypt_sha256$$2b$12$Z/tISUa2Q5Nsa.it3PwgP.pEYLfWyDkrPSQZfLJcaltlmLOhMMNIC",
+    "last_login": "2026-06-23T09:40:28.541Z",
+    "is_superuser": false,
+    "email": "gabriella@gmail.com",
+    "full_name": "ella",
+    "phone_number": "",
+    "gender": "",
+    "date_of_birth": null,
+    "is_active": true,
+    "is_staff": false,
+    "is_seller": false,
+    "created_at": "2026-06-22T04:48:49.057Z",
+    "updated_at": "2026-06-22T04:48:49.057Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 5,
+  "fields": {
+    "password": "bcrypt_sha256$$2b$12$G3QvXbB6vIoh2M4S3PXwKegfZSNI6Tgn6WDz8nj4fWKeQhXu2oo4K",
+    "last_login": "2026-06-23T09:53:27.563Z",
+    "is_superuser": true,
+    "email": "admin@gmail.com",
+    "full_name": "",
+    "phone_number": "",
+    "gender": "",
+    "date_of_birth": null,
+    "is_active": true,
+    "is_staff": true,
+    "is_seller": false,
+    "created_at": "2026-06-22T04:58:28.949Z",
+    "updated_at": "2026-06-22T04:58:28.949Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 6,
+  "fields": {
+    "password": "bcrypt_sha256$$2b$12$Fgz9uoUnsJFmzQxIXdG9/.InGRbDSxpfd.CJRSwzM6yZx/uM8Q30i",
+    "last_login": "2026-06-23T09:55:12.400Z",
+    "is_superuser": false,
+    "email": "seller@gmail.com",
+    "full_name": "",
+    "phone_number": "",
+    "gender": "",
+    "date_of_birth": null,
+    "is_active": true,
+    "is_staff": false,
+    "is_seller": true,
+    "created_at": "2026-06-22T05:03:33.418Z",
+    "updated_at": "2026-06-22T05:03:33.431Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 7,
+  "fields": {
+    "password": "bcrypt_sha256$$2b$12$gP76PjZ4NlkCwtI2KzZ8PeigSU6W6v26MxUktWVoOdmEcZ.Hkd4R.",
+    "last_login": "2026-06-22T06:11:18.269Z",
+    "is_superuser": false,
+    "email": "noufalhr@gmail.com",
+    "full_name": "nopal",
+    "phone_number": "08373234567",
+    "gender": "",
+    "date_of_birth": null,
+    "is_active": true,
+    "is_staff": false,
+    "is_seller": false,
+    "created_at": "2026-06-22T06:11:18.244Z",
+    "updated_at": "2026-06-22T06:11:18.244Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 8,
+  "fields": {
+    "password": "bcrypt_sha256$$2b$12$ByvR/wXWMt8b0rk7r5ExM.VzXSoEMEpc0MUKJoNAhdJLLN6shaWoa",
+    "last_login": null,
+    "is_superuser": true,
+    "email": "admin@example.com",
+    "full_name": "",
+    "phone_number": "",
+    "gender": "",
+    "date_of_birth": null,
+    "is_active": true,
+    "is_staff": true,
+    "is_seller": false,
+    "created_at": "2026-06-22T14:08:37.828Z",
+    "updated_at": "2026-06-22T14:08:37.828Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 9,
+  "fields": {
+    "password": "bcrypt_sha256$$2b$12$8aSjg.3V8OFijRXzOI21Te2M8d0bLEFlV4d/RrfU2Q1.jJIJNjUdq",
+    "last_login": "2026-06-23T09:52:30.047Z",
+    "is_superuser": false,
+    "email": "mariaaryananovianti@gmail.com",
+    "full_name": "Maria Aryana",
+    "phone_number": "088292042491",
+    "gender": "other",
+    "date_of_birth": "2002-07-15",
+    "is_active": true,
+    "is_staff": false,
+    "is_seller": false,
+    "created_at": "2026-06-22T14:49:18.211Z",
+    "updated_at": "2026-06-22T15:13:46.122Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 10,
+  "fields": {
+    "password": "bcrypt_sha256$$2b$12$8I8FSNh9ay0oNhVYSHvEWeY3nHoVu8C3/2BdjFLnO8Q2jgqI4PO9K",
+    "last_login": "2026-06-23T07:49:28.542Z",
+    "is_superuser": false,
+    "email": "pelanggan1@gmail.com",
+    "full_name": "nopal",
+    "phone_number": "081361223457",
+    "gender": "",
+    "date_of_birth": null,
+    "is_active": true,
+    "is_staff": false,
+    "is_seller": false,
+    "created_at": "2026-06-23T07:49:28.526Z",
+    "updated_at": "2026-06-23T07:49:28.526Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "users.user",
+  "pk": 11,
+  "fields": {
+    "password": "bcrypt_sha256$$2b$12$XMENkMXlOpHiXdt5LoOkkOXVo4QTbGsmukfDefZpqZyB3ttjMdqva",
+    "last_login": "2026-06-23T07:50:28.774Z",
+    "is_superuser": false,
+    "email": "dila@gmail.com",
+    "full_name": "fadila",
+    "phone_number": "0862345678",
+    "gender": "",
+    "date_of_birth": null,
+    "is_active": true,
+    "is_staff": false,
+    "is_seller": false,
+    "created_at": "2026-06-23T07:50:28.748Z",
+    "updated_at": "2026-06-23T07:50:28.748Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "products.product",
+  "pk": 1,
+  "fields": {
+    "name": "Dress Floral Cantik Anak",
+    "slug": "dress-floral-cantik",
+    "category": "kaos",
+    "jenis_jual": "pcs",
+    "tipe_produk": "ready_stock",
+    "harga_eceran": 65000,
+    "harga_grosir": null,
+    "ukuran": "",
+    "rentang_usia": "",
+    "lingkar_dada": "",
+    "panjang_badan": "",
+    "panjang_celana": "",
+    "status_ready": false,
+    "is_promo": false,
+    "description": "Sample product created for testing clickable catalog",
+    "image": "",
+    "color": "Merah Mawar",
+    "sizes": [
+      "2T",
+      "3T",
+      "4T"
+    ],
+    "old_price": 89000,
+    "rating": 0.0,
+    "sold": 0,
+    "promo_text": "",
+    "owner": 6,
+    "stock": 10,
+    "is_active": true,
+    "created_at": "2026-06-22T05:41:27.290Z",
+    "updated_at": "2026-06-22T05:41:27.290Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 2,
+  "fields": {
+    "name": "Kaos Polos Premium Kids",
+    "slug": "kaos-polos-premium",
+    "category": "kaos",
+    "jenis_jual": "pcs",
+    "tipe_produk": "pre_order",
+    "harga_eceran": 48000,
+    "harga_grosir": null,
+    "ukuran": "",
+    "rentang_usia": "",
+    "lingkar_dada": "",
+    "panjang_badan": "",
+    "panjang_celana": "",
+    "status_ready": false,
+    "is_promo": false,
+    "description": "Another sample product",
+    "image": "",
+    "color": "Putih",
+    "sizes": [
+      "2T",
+      "3T",
+      "4T"
+    ],
+    "old_price": 68000,
+    "rating": 0.0,
+    "sold": 0,
+    "promo_text": "",
+    "owner": 6,
+    "stock": 15,
+    "is_active": true,
+    "created_at": "2026-06-22T05:41:27.301Z",
+    "updated_at": "2026-06-22T05:41:27.301Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 3,
+  "fields": {
+    "name": "Dress Anak",
+    "slug": "Baju_ANAK",
+    "category": "kaos",
+    "jenis_jual": "pcs",
+    "tipe_produk": "ready_stock",
+    "harga_eceran": 50000,
+    "harga_grosir": 50000,
+    "ukuran": "",
+    "rentang_usia": "5-7 tahun",
+    "lingkar_dada": "70",
+    "panjang_badan": "80",
+    "panjang_celana": "70",
+    "status_ready": true,
+    "is_promo": true,
+    "description": "",
+    "image": "products/images_1.jpg",
+    "color": "Green",
+    "sizes": [
+      "['2T'",
+      "'3T'",
+      "'4T']"
+    ],
+    "old_price": null,
+    "rating": 4.8,
+    "sold": 2,
+    "promo_text": "",
+    "owner": 6,
+    "stock": 20,
+    "is_active": true,
+    "created_at": "2026-06-22T05:59:36.777Z",
+    "updated_at": "2026-06-23T09:59:51.196Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 4,
+  "fields": {
+    "name": "Celana Jeans",
+    "slug": "Celana-ANAK",
+    "category": "celana",
+    "jenis_jual": "pcs",
+    "tipe_produk": "ready_stock",
+    "harga_eceran": 70000,
+    "harga_grosir": 70000,
+    "ukuran": "",
+    "rentang_usia": "1-12 tahun",
+    "lingkar_dada": "",
+    "panjang_badan": "",
+    "panjang_celana": "90",
+    "status_ready": true,
+    "is_promo": false,
+    "description": "Bagus Buat jalan jalan",
+    "image": "products/727393585_18533681356073449_3143632530029170122_n.webp",
+    "color": "Navy",
+    "sizes": [],
+    "old_price": null,
+    "rating": 4.5,
+    "sold": 5,
+    "promo_text": "",
+    "owner": 6,
+    "stock": 40,
+    "is_active": true,
+    "created_at": "2026-06-22T06:24:31.850Z",
+    "updated_at": "2026-06-22T06:24:31.850Z"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 5,
+  "fields": {
+    "name": "kaos kaki",
+    "slug": "kaos_kaki_anak",
+    "category": "stelan",
+    "jenis_jual": "kodian",
+    "tipe_produk": "pre_order",
+    "harga_eceran": 10000,
+    "harga_grosir": 100000,
+    "ukuran": "",
+    "rentang_usia": "6-12",
+    "lingkar_dada": "",
+    "panjang_badan": "",
+    "panjang_celana": "",
+    "status_ready": false,
+    "is_promo": true,
+    "description": "Dari Italias",
+    "image": "products/kaos_kaki.webp",
+    "color": "Merah",
+    "sizes": [
+      "23cm",
+      "24cm",
+      "25cm"
+    ],
+    "old_price": 11000,
+    "rating": 0.0,
+    "sold": 0,
+    "promo_text": "Beli 2 gratis 2",
+    "owner": 6,
+    "stock": 0,
+    "is_active": true,
+    "created_at": "2026-06-23T09:59:51.196Z",
+    "updated_at": "2026-06-23T09:59:51.196Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 1,
+  "fields": {
+    "product": 4,
+    "image": "products/727057758_18533686813073449_3328191864709162943_n.webp",
+    "uploaded_at": "2026-06-22T06:24:31.867Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 2,
+  "fields": {
+    "product": 5,
+    "image": "products/kaos_kaki_yUXcf3b.webp",
+    "uploaded_at": "2026-06-23T09:59:51.218Z"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": 3,
+  "fields": {
+    "product": 3,
+    "image": "products/images_1_p7v7bXF.jpg",
+    "uploaded_at": "2026-06-23T09:59:51.300Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "091590a5-a49a-47ba-8872-6b0e1b1e67b7",
+  "fields": {
+    "order": null,
+    "user": 10,
+    "amount": "87000.00",
+    "method": "cod",
+    "status": "paid",
+    "gateway_transaction_id": "TRX-9D40E23815D9",
+    "gateway_order_id": "AK-26ADD8265C",
+    "gateway_response": {
+      "order_id": "AK-26ADD8265C",
+      "gross_amount": "87000",
+      "transaction_id": "TRX-9D40E23815D9",
+      "type": "cod"
+    },
+    "payment_code": null,
+    "payment_url": null,
+    "qr_code_url": null,
+    "created_at": "2026-06-23T07:54:38.598Z",
+    "updated_at": "2026-06-23T07:54:38.610Z",
+    "paid_at": "2026-06-23T07:54:38.610Z",
+    "expired_at": "2026-06-24T07:54:38.597Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "3221173c-9d6c-49fa-ba16-8c2c3460ce3e",
+  "fields": {
+    "order": null,
+    "user": 4,
+    "amount": "87000.00",
+    "method": "cod",
+    "status": "paid",
+    "gateway_transaction_id": "TRX-E73A7613F029",
+    "gateway_order_id": "AK-FC8218DDFF",
+    "gateway_response": {
+      "order_id": "AK-FC8218DDFF",
+      "gross_amount": "87000",
+      "transaction_id": "TRX-E73A7613F029",
+      "type": "cod"
+    },
+    "payment_code": null,
+    "payment_url": null,
+    "qr_code_url": null,
+    "created_at": "2026-06-23T08:57:43.344Z",
+    "updated_at": "2026-06-23T08:57:43.361Z",
+    "paid_at": "2026-06-23T08:57:43.360Z",
+    "expired_at": "2026-06-24T08:57:43.340Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "44c2510d-9e44-4a02-9b68-9601e0ff777d",
+  "fields": {
+    "order": null,
+    "user": 7,
+    "amount": "95000.00",
+    "method": "qris",
+    "status": "pending",
+    "gateway_transaction_id": "TRX-A72FA15E5ACB",
+    "gateway_order_id": "AK-FDA1BC4EE4",
+    "gateway_response": {
+      "order_id": "AK-FDA1BC4EE4",
+      "gross_amount": "95000",
+      "transaction_id": "TRX-A72FA15E5ACB",
+      "type": "qris",
+      "qr_string": "SIMULASI_QRIS_STRING",
+      "qr_url": "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=AK-FDA1BC4EE4"
+    },
+    "payment_code": null,
+    "payment_url": null,
+    "qr_code_url": null,
+    "created_at": "2026-06-22T06:13:03.676Z",
+    "updated_at": "2026-06-22T06:13:03.676Z",
+    "paid_at": null,
+    "expired_at": "2026-06-23T06:13:03.676Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "5a997510-a68a-4516-8d54-0dfd4ea44d53",
+  "fields": {
+    "order": null,
+    "user": 6,
+    "amount": "65000.00",
+    "method": "cod",
+    "status": "paid",
+    "gateway_transaction_id": "TRX-18D5BD4E770E",
+    "gateway_order_id": "AK-8752080D85",
+    "gateway_response": {
+      "order_id": "AK-8752080D85",
+      "gross_amount": "65000",
+      "transaction_id": "TRX-18D5BD4E770E",
+      "type": "cod"
+    },
+    "payment_code": null,
+    "payment_url": null,
+    "qr_code_url": null,
+    "created_at": "2026-06-22T06:10:36.674Z",
+    "updated_at": "2026-06-22T06:10:36.681Z",
+    "paid_at": "2026-06-22T06:10:36.681Z",
+    "expired_at": "2026-06-23T06:10:36.672Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "653f845b-9ee8-4970-8d26-46be1a54899c",
+  "fields": {
+    "order": null,
+    "user": 10,
+    "amount": "87000.00",
+    "method": "cod",
+    "status": "paid",
+    "gateway_transaction_id": "TRX-B54E76BCC8E2",
+    "gateway_order_id": "AK-56D05A0A9F",
+    "gateway_response": {
+      "order_id": "AK-56D05A0A9F",
+      "gross_amount": "87000",
+      "transaction_id": "TRX-B54E76BCC8E2",
+      "type": "cod"
+    },
+    "payment_code": null,
+    "payment_url": null,
+    "qr_code_url": null,
+    "created_at": "2026-06-23T07:55:40.104Z",
+    "updated_at": "2026-06-23T07:55:40.116Z",
+    "paid_at": "2026-06-23T07:55:40.116Z",
+    "expired_at": "2026-06-24T07:55:40.103Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "65fff12f-c640-42fb-b20e-449c4a2e4a08",
+  "fields": {
+    "order": null,
+    "user": 9,
+    "amount": "87000.00",
+    "method": "gopay",
+    "status": "pending",
+    "gateway_transaction_id": "TRX-A7493B465F04",
+    "gateway_order_id": "AK-2C5C2A3B23",
+    "gateway_response": {
+      "order_id": "AK-2C5C2A3B23",
+      "gross_amount": "87000",
+      "transaction_id": "TRX-A7493B465F04",
+      "type": "ewallet",
+      "ewallet": "GoPay",
+      "deeplink": "#",
+      "qr_url": "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=AK-2C5C2A3B23"
+    },
+    "payment_code": null,
+    "payment_url": null,
+    "qr_code_url": null,
+    "created_at": "2026-06-23T05:54:51.356Z",
+    "updated_at": "2026-06-23T05:54:51.357Z",
+    "paid_at": null,
+    "expired_at": "2026-06-24T05:54:51.350Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "84df7063-13c2-4a8f-85a7-921d4e294968",
+  "fields": {
+    "order": null,
+    "user": 7,
+    "amount": "95000.00",
+    "method": "va_bca",
+    "status": "pending",
+    "gateway_transaction_id": "TRX-250F0CFAE021",
+    "gateway_order_id": "AK-3797CF3D88",
+    "gateway_response": {
+      "order_id": "AK-3797CF3D88",
+      "gross_amount": "95000",
+      "transaction_id": "TRX-250F0CFAE021",
+      "type": "va",
+      "bank": "BCA",
+      "va_number": "8808002242680728"
+    },
+    "payment_code": "8808002242680728",
+    "payment_url": null,
+    "qr_code_url": null,
+    "created_at": "2026-06-22T06:12:54.050Z",
+    "updated_at": "2026-06-22T06:12:54.050Z",
+    "paid_at": null,
+    "expired_at": "2026-06-23T06:12:54.050Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "95289143-7e52-4ac0-8980-14e2d6d03864",
+  "fields": {
+    "order": null,
+    "user": 7,
+    "amount": "95000.00",
+    "method": "va_bni",
+    "status": "pending",
+    "gateway_transaction_id": "TRX-033FA08603D8",
+    "gateway_order_id": "AK-D7BB910BC7",
+    "gateway_response": {
+      "order_id": "AK-D7BB910BC7",
+      "gross_amount": "95000",
+      "transaction_id": "TRX-033FA08603D8",
+      "type": "va",
+      "bank": "BNI",
+      "va_number": "988676326653623"
+    },
+    "payment_code": "988676326653623",
+    "payment_url": null,
+    "qr_code_url": null,
+    "created_at": "2026-06-22T06:11:39.408Z",
+    "updated_at": "2026-06-22T06:11:39.408Z",
+    "paid_at": null,
+    "expired_at": "2026-06-23T06:11:39.407Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "a7c92f9a-849b-4deb-b168-e32bfef29be7",
+  "fields": {
+    "order": null,
+    "user": 9,
+    "amount": "87000.00",
+    "method": "va_bca",
+    "status": "pending",
+    "gateway_transaction_id": "TRX-7A3C39C96ADC",
+    "gateway_order_id": "AK-74E868B3CD",
+    "gateway_response": {
+      "order_id": "AK-74E868B3CD",
+      "gross_amount": "87000",
+      "transaction_id": "TRX-7A3C39C96ADC",
+      "type": "va",
+      "bank": "BCA",
+      "va_number": "8808001318948858"
+    },
+    "payment_code": "8808001318948858",
+    "payment_url": null,
+    "qr_code_url": null,
+    "created_at": "2026-06-22T14:51:47.669Z",
+    "updated_at": "2026-06-22T14:51:47.669Z",
+    "paid_at": null,
+    "expired_at": "2026-06-23T14:51:47.666Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "ad136293-35b6-488a-8d4c-26805375fbd2",
+  "fields": {
+    "order": null,
+    "user": 10,
+    "amount": "87000.00",
+    "method": "qris",
+    "status": "pending",
+    "gateway_transaction_id": "TRX-151F5BDE0757",
+    "gateway_order_id": "AK-DF79C23157",
+    "gateway_response": {
+      "order_id": "AK-DF79C23157",
+      "gross_amount": "87000",
+      "transaction_id": "TRX-151F5BDE0757",
+      "type": "qris",
+      "qr_string": "SIMULASI_QRIS_STRING",
+      "qr_url": "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=AK-DF79C23157"
+    },
+    "payment_code": null,
+    "payment_url": null,
+    "qr_code_url": null,
+    "created_at": "2026-06-23T07:55:00.512Z",
+    "updated_at": "2026-06-23T07:55:00.512Z",
+    "paid_at": null,
+    "expired_at": "2026-06-24T07:55:00.512Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "c68ae38c-8ed7-4525-8870-da571c50608c",
+  "fields": {
+    "order": null,
+    "user": 4,
+    "amount": "87000.00",
+    "method": "dana",
+    "status": "pending",
+    "gateway_transaction_id": "TRX-1310273C14E9",
+    "gateway_order_id": "AK-FB1FEBE17D",
+    "gateway_response": {
+      "order_id": "AK-FB1FEBE17D",
+      "gross_amount": "87000",
+      "transaction_id": "TRX-1310273C14E9",
+      "type": "ewallet",
+      "ewallet": "DANA",
+      "deeplink": "#",
+      "qr_url": "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=AK-FB1FEBE17D"
+    },
+    "payment_code": null,
+    "payment_url": null,
+    "qr_code_url": null,
+    "created_at": "2026-06-23T08:57:11.755Z",
+    "updated_at": "2026-06-23T08:57:11.755Z",
+    "paid_at": null,
+    "expired_at": "2026-06-24T08:57:11.753Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "cbf093c5-40ca-4dbd-b83b-72fd5e9d9264",
+  "fields": {
+    "order": null,
+    "user": 7,
+    "amount": "95000.00",
+    "method": "qris",
+    "status": "pending",
+    "gateway_transaction_id": "TRX-9757FCDB7773",
+    "gateway_order_id": "AK-6DD7CA0199",
+    "gateway_response": {
+      "order_id": "AK-6DD7CA0199",
+      "gross_amount": "95000",
+      "transaction_id": "TRX-9757FCDB7773",
+      "type": "qris",
+      "qr_string": "SIMULASI_QRIS_STRING",
+      "qr_url": "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=AK-6DD7CA0199"
+    },
+    "payment_code": null,
+    "payment_url": null,
+    "qr_code_url": null,
+    "created_at": "2026-06-22T06:12:26.504Z",
+    "updated_at": "2026-06-22T06:12:26.504Z",
+    "paid_at": null,
+    "expired_at": "2026-06-23T06:12:26.504Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "ce2018c1-0d39-400b-9c45-5f6687971403",
+  "fields": {
+    "order": null,
+    "user": 7,
+    "amount": "95000.00",
+    "method": "cod",
+    "status": "paid",
+    "gateway_transaction_id": "TRX-499600787E9B",
+    "gateway_order_id": "AK-3ADFF1D6B4",
+    "gateway_response": {
+      "order_id": "AK-3ADFF1D6B4",
+      "gross_amount": "95000",
+      "transaction_id": "TRX-499600787E9B",
+      "type": "cod"
+    },
+    "payment_code": null,
+    "payment_url": null,
+    "qr_code_url": null,
+    "created_at": "2026-06-22T06:12:36.756Z",
+    "updated_at": "2026-06-22T06:12:36.780Z",
+    "paid_at": "2026-06-22T06:12:36.780Z",
+    "expired_at": "2026-06-23T06:12:36.756Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "cf7e241c-4183-404f-939c-1b0dff944a54",
+  "fields": {
+    "order": null,
+    "user": 10,
+    "amount": "87000.00",
+    "method": "va_bca",
+    "status": "pending",
+    "gateway_transaction_id": "TRX-9E8A477F5292",
+    "gateway_order_id": "AK-56EEF5D13A",
+    "gateway_response": {
+      "order_id": "AK-56EEF5D13A",
+      "gross_amount": "87000",
+      "transaction_id": "TRX-9E8A477F5292",
+      "type": "va",
+      "bank": "BCA",
+      "va_number": "8808000690995906"
+    },
+    "payment_code": "8808000690995906",
+    "payment_url": null,
+    "qr_code_url": null,
+    "created_at": "2026-06-23T07:55:16.981Z",
+    "updated_at": "2026-06-23T07:55:16.981Z",
+    "paid_at": null,
+    "expired_at": "2026-06-24T07:55:16.981Z"
+  }
+}
+]

@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Slide Demo{% endblock %}
+
+{% block extra_css %}
+<style>
+  .slide-shell {
+    background: linear-gradient(135deg, #fff7fb 0%, #fef3f7 100%);
+    border-radius: 28px;
+    padding: 2rem;
+    box-shadow: 0 18px 45px rgba(255,138,184,.14);
+  }
+  .slide-card {
+    border-radius: 26px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #f5dce8;
+    min-height: 100%;
+  }
+  .slide-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+  }
+  .slide-badge {
+    display: inline-block;
+    background: var(--clr-primary-light);
+    color: var(--clr-primary-dark);
+    padding: .35rem .75rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 800;
+    margin: 1rem 1rem 0;
+  }
+  .slide-body {
+    padding: 1rem 1rem 1.25rem;
+  }
+  .slide-price {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--clr-text);
+  }
+  .slide-old-price {
+    color: var(--clr-gray-500);
+    text-decoration: line-through;
+    font-size: .9rem;
+    margin-left: .45rem;
+  }
+  .slide-nav {
+    display: flex;
+    justify-content: center;
+    gap: .7rem;
+    margin-top: 1.25rem;
+  }
+  .slide-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 0;
+    background: #f3c3d5;
+  }
+  .slide-dot.active {
+    background: var(--clr-primary);
+    transform: scale(1.1);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="slide-shell">
+      <div class="text-center mb-4">
+        <span class="section-eyebrow">Pratinjau</span>
+        <h2 class="section-title">Katalog Populer</h2>
+        <p class="section-subtitle">Halaman slide ini bisa dipakai untuk menampilkan katalog pilihan dengan tampilan yang rapi.</p>
+      </div>
+
+      <div class="row g-4">
+        {% for item in slide_items %}
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="slide-card">
+            {% if item.image %}
+            <img src="{{ item.image }}" alt="{{ item.name }}" class="slide-image">
+            {% else %}
+            <div class="slide-image d-flex align-items-center justify-content-center" style="background:linear-gradient(135deg,#ffeaf2,#fff);color:var(--clr-primary);font-weight:800;">
+              Pratinjau Gambar
+            </div>
+            {% endif %}
+            <span class="slide-badge">{{ item.tag }}</span>
+            <div class="slide-body">
+              <h5 class="mb-2" style="font-size:1rem;">{{ item.name }}</h5>
+              <p class="mb-3" style="color:var(--clr-text-light);font-size:.92rem;">{{ item.description }}</p>
+              <div class="d-flex align-items-center flex-wrap gap-2">
+                <span class="slide-price">Rp {{ item.price|intcomma }}</span>
+                <span class="slide-old-price">Rp {{ item.old_price|intcomma }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+          <div class="alert alert-info mb-0">Belum ada katalog untuk ditampilkan.</div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="slide-nav" aria-label="Slide indicator">
+        {% for item in slide_items %}
+        <button type="button" class="slide-dot{% if forloop.first %} active{% endif %}" aria-label="Slide {{ forloop.counter }}"></button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

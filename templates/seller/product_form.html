@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+{% block title %}{{ action }}{% endblock %}
+
+{% block extra_css %}
+<style>
+body {
+    background-color: #f4f7fa;
+}
+
+.edit-product-card {
+    background: #ffffff;
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(255, 123, 169, 0.08), 0 5px 15px rgba(0, 0, 0, 0.02);
+    padding: 40px;
+    margin-top: 20px;
+    border-top: 6px solid #ff7ba9;
+}
+
+.form-section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #2c3e50;
+    background: linear-gradient(90deg, rgba(255,123,169,0.15) 0%, rgba(255,255,255,0) 100%);
+    padding: 8px 15px;
+    border-left: 5px solid #ff7ba9;
+    border-radius: 4px;
+    margin-top: 35px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-control, .form-select {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    background-color: #f8fafc;
+    color: #334155;
+    font-weight: 500;
+    transition: all 0.25s ease-in-out;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #ff7ba9;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(255, 123, 169, 0.18);
+    transform: translateY(-1px);
+}
+
+.kids-checkbox-box {
+    border: 1px solid #e2e8f0;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    padding: 18px;
+    max-height: 220px;
+    overflow-y: auto;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.kids-checkbox-box .form-check {
+    margin-bottom: 8px;
+}
+
+.kids-checkbox-box .form-check-input:checked {
+    background-color: #ff7ba9;
+    border-color: #ff7ba9;
+}
+
+.main-image-zone {
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+    background: #ffffff;
+    transition: all 0.2s;
+}
+
+.gallery-slider-zone {
+    border: 2px dashed #ff9ebe;
+    border-radius: 16px;
+    padding: 25px;
+    background-color: #fff9fb;
+}
+
+.gallery-preview-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.gallery-preview-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(255, 123, 169, 0.15);
+}
+
+.gallery-preview-card img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+}
+
+.btn-save-product {
+    background: linear-gradient(135deg, #ff7ba9 0%, #ff538e 100%);
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    width: 100%;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(255, 83, 142, 0.3);
+}
+
+.btn-save-product:hover {
+    background: linear-gradient(135deg, #ff538e 0%, #d93671 100%);
+    box-shadow: 0 8px 25px rgba(255, 83, 142, 0.4);
+    transform: translateY(-2px);
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+  <div class="edit-product-card">
+    <div class="mb-4">
+      <h2 class="fw-bold text-dark">📝 {{ action }}</h2>
+      <p class="text-muted small">Atur dan kelola variasi produk dengan skema tampilan yang konsisten.</p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" novalidate>
+      {% csrf_token %}
+
+      {% for group_title, fields in field_groups %}
+      <div class="form-section-title">
+        {% if group_title == 'Informasi Dasar' %}📝{% elif group_title == 'Harga & Stok' %}💰{% elif group_title == 'Detail Ukuran & Warna' %}🎨{% elif group_title == 'Status & Promosi' %}⚡{% elif group_title == 'Deskripsi & Media' %}📰{% else %}🧩{% endif %}
+        {{ group_title }}
+      </div>
+      <div class="row">
+        {% for field_name, field in fields %}
+        {% if field_name == 'color' or field_name == 'sizes' %}
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-bold">{{ field.label }}</label>
+          <div class="kids-checkbox-box">
+            {% for checkbox in field %}
+            <div class="form-check">
+              {{ checkbox.tag }}
+              <label class="form-check-label" for="{{ checkbox.id_for_label }}">{{ checkbox.choice_label }}</label>
+            </div>
+            {% endfor %}
+          </div>
+          {% if field.help_text %}
+          <div class="form-text">{{ field.help_text }}</div>
+          {% endif %}
+          {% if field.errors %}
+          <div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>
+          {% endif %}
+        </div>
+        {% elif field_name == 'image' %}
+        <div class="col-12 mb-3">
+          <div class="main-image-zone">
+            <label for="{{ field.id_for_label }}" class="form-label fw-bold text-success">🖼️ 1. Gambar Sampul Utama (Katalog)</label>
+            {{ field }}
+            <small class="text-muted d-block mt-1">*Foto utama ini wajib ada karena akan tampil di halaman depan beranda katalog toko.</small>
+            {% if field.help_text %}
+            <div class="form-text">{{ field.help_text }}</div>
+            {% endif %}
+            {% if field.errors %}
+            <div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>
+            {% endif %}
+          </div>
+        </div>
+        {% else %}
+        <div class="{% if field.field.widget.input_type == 'checkbox' %}col-12{% else %}col-md-6{% endif %} mb-3">
+          {% if field.field.widget.input_type == 'checkbox' %}
+          <div class="form-check">
+            {{ field }}
+            <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          </div>
+          {% else %}
+          <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+          {{ field }}
+          {% endif %}
+          {% if field.help_text %}
+          <div class="form-text">{{ field.help_text }}</div>
+          {% endif %}
+          {% if field.errors %}
+          <div class="text-danger small mt-1">{{ field.errors|join:", " }}</div>
+          {% endif %}
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+      {% endfor %}
+
+      <div class="gallery-slider-zone">
+        <label class="form-label fw-bold text-primary">📸 2. Galeri Foto Slide (Gambar Detail Tambahan)</label>
+        <p class="text-muted small mb-3">*Gunakan bagian ini untuk mengunggah foto variasi jahitan kancing, detail bahan katun, atau pilihan warna lainnya.</p>
+
+        <input type="file" name="images" id="id_images" class="form-control mb-4" multiple>
+
+        {% if product_images %}
+        <p class="fw-bold text-secondary small mb-2">Foto-foto Slide Saat Ini:</p>
+        <div class="row row-cols-2 row-cols-md-4 g-3">
+          {% for image in product_images %}
+          <div class="col">
+            <div class="gallery-preview-card p-2 text-center">
+              <img src="{{ image.image.url }}" alt="Slide {{ forloop.counter }}" class="rounded mb-2">
+              <div class="form-check justify-content-center d-flex align-items-center gap-1 mb-1">
+                <input type="checkbox" name="delete_images" value="{{ image.pk }}" id="del_{{ image.pk }}" class="form-check-input">
+                <label for="del_{{ image.pk }}" class="form-check-label text-danger small fw-bold">Hapus Foto</label>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="mt-4">
+        <button type="submit" class="btn-save-product shadow">Simpan Perubahan Data Produk</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

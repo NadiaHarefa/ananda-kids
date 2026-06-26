@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Kelola Alamat{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1 class="h5 mb-3 text-center">Kelola Alamat</h1>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="row g-4">
+        <div class="col-md-6">
+          {% if alamat_list %}
+            <ul class="list-group mb-3">
+              {% for alamat in alamat_list %}
+                <li class="list-group-item d-flex justify-content-between align-items-start">
+                  <div>
+                    <div class="fw-bold">{{ alamat.nama_penerima }} {% if alamat.is_default %}<span class="badge bg-primary ms-2">DEFAULT</span>{% endif %}</div>
+                    <div class="small text-muted">{{ alamat.detail_alamat }}</div>
+                    <div class="small text-muted">{{ alamat.kota_kabupaten }}, {{ alamat.provinsi }}</div>
+                    <div class="small text-muted">{{ alamat.no_telepon }}</div>
+                  </div>
+                  <div class="d-flex flex-column gap-2">
+                    {% if not alamat.is_default %}
+                      <form action="{% url 'set_default_alamat' alamat.id %}" method="post" class="m-0">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-primary">Set Default</button>
+                      </form>
+                    {% endif %}
+                    <form action="{% url 'hapus_alamat' alamat.id %}" method="post" class="m-0">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-sm btn-outline-danger">Hapus</button>
+                    </form>
+                  </div>
+                </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <div class="alert alert-light">Belum ada alamat tersimpan.</div>
+          {% endif %}
+        </div>
+
+        <div class="col-md-6">
+          <div class="card p-3">
+            <h6>Tambah Alamat Baru</h6>
+            <form method="post">
+              {% csrf_token %}
+              <div class="mb-2">
+                <input type="text" name="nama_penerima" class="form-control" placeholder="Nama penerima" required>
+              </div>
+              <div class="mb-2">
+                <input type="text" name="no_telepon" class="form-control" placeholder="No. Telepon" required>
+              </div>
+              <div class="mb-2">
+                <textarea id="alamatLengkap" name="detail_alamat" class="form-control" placeholder="Alamat lengkap" rows="3" required></textarea>
+              </div>
+              <div class="mb-2">
+                <select id="id_provinsi" name="provinsi" class="form-select" required>
+                  <option value="">-- Pilih Provinsi --</option>
+                </select>
+              </div>
+              <div class="mb-2">
+                <select id="id_kota" name="kota_kabupaten" class="form-select" disabled required>
+                  <option value="">-- Pilih Kota/Kabupaten --</option>
+                </select>
+              </div>
+              <div class="mb-2">
+                <select id="id_kecamatan" name="kecamatan" class="form-select" disabled required>
+                  <option value="">-- Pilih Kecamatan --</option>
+                </select>
+              </div>
+              <div class="form-check mb-2">
+                <input type="checkbox" name="is_default" class="form-check-input" id="is_default">
+                <label class="form-check-label" for="is_default">Jadikan default</label>
+              </div>
+              <div>
+                <button class="btn btn-primary" type="submit">Simpan Alamat</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Data Wilayah Indonesia (Lokal & Stabil)
+const dataWilayah = {
+    "Jawa Tengah": {
+        "Purbalingga": ["Purbalingga", "Kalimanah", "Padamara", "Kutasari", "Bukateja"],
+        "Banyumas": ["Purwokerto Barat", "Purwokerto Timur", "Purwokerto Selatan", "Purwokerto Utara", "Baturraden"],
+        "Surakarta": ["Banjarsari", "Jebres", "Laweyan", "Pasar Kliwon", "Serengan"]
+    },
+    "DKI Jakarta": {
+        "Jakarta Selatan": ["Cilandak", "Jagakarsa", "Mampang Prapatan", "Kebayoran Baru", "Tebet"],
+        "Jakarta Barat": ["Cengkareng", "Grogol Petamburan", "Palmerah", "Kebon Jeruk", "Kembangan"]
+    },
+    "Jawa Barat": {
+        "Bandung": ["Coblong", "Andir", "Antapani", "Arcamanik", "Cibeunying Kaler"],
+        "Bogor": ["Bogor Barat", "Bogor Selatan", "Bogor Tengah", "Bogor Timur", "Bogor Utara"]
+    },
+    "Jawa Timur": {
+        "Surabaya": ["Tegalsari", "Simokerto", "Genteng", "Bubutan", "Gubeng"],
+        "Malang": ["Blimbing", "Klojen", "Lowokwaru", "Sukun", "Kedungkandang"]
+    }
+};
+
+document.addEventListener("DOMContentLoaded", function() {
+    const provSelect = document.getElementById("id_provinsi") || document.getElementsByName("provinsi")[0];
+    const kotaSelect = document.getElementById("id_kota") || document.getElementsByName("kota")[0];
+    const kecSelect = document.getElementById("id_kecamatan") || document.getElementsByName("kecamatan")[0];
+
+    if (!provSelect || !kotaSelect || !kecSelect) return;
+
+    // 1. Isi Dropdown Provinsi
+    provSelect.innerHTML = '<option value="">-- Pilih Provinsi --</option>';
+    for (let prov in dataWilayah) {
+        provSelect.options[provSelect.options.length] = new Option(prov, prov);
+    }
+
+    // 2. Event ketika Provinsi Berubah
+    provSelect.addEventListener("change", function() {
+        kotaSelect.innerHTML = '<option value="">-- Pilih Kota/Kabupaten --</option>';
+        kecSelect.innerHTML = '<option value="">-- Pilih Kecamatan --</option>';
+        kotaSelect.disabled = true;
+        kecSelect.disabled = true;
+
+        if (this.value !== "") {
+            kotaSelect.disabled = false;
+            for (let kota in dataWilayah[this.value]) {
+                kotaSelect.options[kotaSelect.options.length] = new Option(kota, kota);
+            }
+        }
+    });
+
+    // 3. Event ketika Kota Berubah
+    kotaSelect.addEventListener("change", function() {
+        kecSelect.innerHTML = '<option value="">-- Pilih Kecamatan --</option>';
+        kecSelect.disabled = true;
+
+        const provTerpilih = provSelect.value;
+        if (this.value !== "") {
+            kecSelect.disabled = false;
+            const daftarKec = dataWilayah[provTerpilih][this.value];
+            daftarKec.forEach(function(kec) {
+                kecSelect.options[kecSelect.options.length] = new Option(kec, kec);
+            });
+        }
+    });
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Kelola Pesanan{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'admin_dashboard' %}">Admin</a></li>
+      <li class="breadcrumb-item active">Pesanan</li>
+    </ol>
+  </nav>
+
+  <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-primary-custom mb-4">← Kembali</a>
+
+  <div class="mb-4">
+    <h1 class="section-title" style="margin: 0;">📦 Manajemen Pesanan</h1>
+  </div>
+
+  <!-- Filter Status - Dropdown -->
+  <div class="mb-3">
+    <div class="btn-group" role="group">
+      <a href="?status=" class="btn {% if not current_status %}btn-primary-custom{% else %}btn-outline-secondary{% endif %} btn-sm">
+        📋 Semua
+      </a>
+      <div class="btn-group" role="group">
+        <button type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown">
+          Status ▼
+        </button>
+        <ul class="dropdown-menu" style="max-height: 300px; overflow-y: auto;">
+          {% for code, label in status_choices %}
+          <li>
+            <a class="dropdown-item {% if current_status == code %}active{% endif %}" href="?status={{ code }}">
+              {{ label }}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <table class="table table-striped">
+    <thead class="table-light">
+      <tr>
+        <th>Nomor Pesanan</th>
+        <th>Customer</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Tracking Terakhir</th>
+        <th>Resi</th>
+        <th>Tanggal</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr class="order-row" onclick="window.location.href='{% url 'admin_order_detail' order.id %}'" style="cursor: pointer; transition: background-color 0.2s;">
+        <td><strong>#{{ order.order_number }}</strong></td>
+        <td>{{ order.user.email }}</td>
+        <td>Rp{{ order.total_price|intcomma }}</td>
+        <td>
+          <span class="badge" style="background: {% if order.status == 'completed' %}#10b981{% elif order.status == 'cancelled' %}#ef4444{% elif order.status == 'shipped' %}#3b82f6{% else %}#f59e0b{% endif %}; color: #fff;">
+            {{ order.get_status_display }}
+          </span>
+        </td>
+        <td>
+          {% if order.latest_status %}
+          <div class="small text-muted">{{ order.latest_status.get_status_display|default:order.latest_status.status }}</div>
+          {% if order.latest_status.timestamp %}
+          <div class="small">{{ order.latest_status.timestamp|date:'d M H:i' }}</div>
+          {% endif %}
+          {% else %}
+          <div class="small text-muted">—</div>
+          {% endif %}
+        </td>
+        <td>{{ order.resi_number|default:"—" }}</td>
+        <td>{{ order.created_at|date:"d M Y" }}</td>
+        <td>
+          <a href="{% url 'admin_order_detail' order.id %}" class="btn btn-sm btn-primary" onclick="event.stopPropagation();">
+            ✏️ Edit
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .order-row:hover {
+    background-color: #f5f5f5;
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% block title %}Dasbor Penjual{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <!-- Header -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+      <h1 class="mb-0">Dasbor Penjual</h1>
+      <p class="text-muted small mt-1">Kelola toko dan monitor penjualan Anda</p>
+      {% if unread_notifications_count %}
+      <div class="alert alert-warning mt-3 mb-0 d-flex align-items-center justify-content-between">
+        <div>
+          <strong>{{ unread_notifications_count }} notifikasi baru</strong> menunggu tindakan Anda.
+        </div>
+        <a href="#notifications" class="text-decoration-none">Lihat notifikasi →</a>
+      </div>
+      {% endif %}
+    </div>
+    <a href="{% url 'seller_add_product' %}" class="btn btn-primary-custom">
+      <i class="bi bi-plus-circle me-2"></i>Tambah Produk
+    </a>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="row g-3 mb-4">
+    <!-- Total Products -->
+    <div class="col-md-3">
+      <div class="card-custom p-4 text-center" style="border-left: 4px solid var(--clr-primary);">
+        <div class="small text-muted mb-2">Total Produk</div>
+        <div class="fw-bold fs-3" style="color: var(--clr-primary);">{{ total_products }}</div>
+        <a href="{% url 'seller_products' %}" class="small mt-2 d-inline-block" style="color: var(--clr-primary);">
+          Lihat Produk →
+        </a>
+      </div>
+    </div>
+
+    <!-- Total Orders -->
+    <div class="col-md-3">
+      <div class="card-custom p-4 text-center" style="border-left: 4px solid var(--clr-accent);">
+        <div class="small text-muted mb-2">Total Pesanan</div>
+        <div class="fw-bold fs-3" style="color: var(--clr-accent);">{{ total_orders }}</div>
+        <a href="{% url 'seller_orders' %}" class="small mt-2 d-inline-block" style="color: var(--clr-accent);">Semua pesanan →</a>
+      </div>
+    </div>
+
+    <!-- Total Earnings -->
+    <div class="col-md-3">
+      <div class="card-custom p-4 text-center" style="border-left: 4px solid #10b981;">
+        <div class="small text-muted mb-2">Total Penghasilan</div>
+        <div class="fw-bold fs-3" style="color: #10b981;">Rp {{ total_earnings|floatformat:0 }}</div>
+        <a href="{% url 'seller_orders' %}?status=completed" class="small mt-2 d-inline-block" style="color: #10b981;">Pesanan selesai →</a>
+      </div>
+    </div>
+
+    <!-- Average Rating -->
+    <div class="col-md-3">
+      <div class="card-custom p-4 text-center" style="border-left: 4px solid #f59e0b;">
+        <div class="small text-muted mb-2">Rating Produk</div>
+        <div class="fw-bold fs-3" style="color: #f59e0b;">{{ avg_rating }}/5 ⭐</div>
+        <a href="{% url 'seller_reviews' %}" class="small mt-2 d-inline-block" style="color: #f59e0b;">({{ total_reviews }} ulasan) →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifikasi -->
+  <div class="card-custom p-4 mb-4" id="notifications">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h4 class="mb-0">Notifikasi Terbaru</h4>
+      <a href="{% url 'seller_orders' %}" class="small" style="color: var(--clr-primary);">Lihat Pesanan →</a>
+    </div>
+    {% if notifications %}
+      <ul class="list-unstyled mb-0">
+        {% for notification in notifications %}
+        <li class="py-2 border-bottom" style="border-color: var(--clr-gray-200);">
+          <a href="{% url 'read_notification' notification.id %}" class="text-decoration-none" style="color: var(--clr-text);">
+            <strong>{{ notification.title }}</strong><br>
+            <span class="small text-muted">{{ notification.message }}</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="alert alert-info mb-0">Belum ada notifikasi.</div>
+    {% endif %}
+  </div>
+
+  <!-- Recent Orders -->
+  <div class="card-custom p-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h4 class="mb-0">Pesanan Terbaru (7 hari)</h4>
+      <a href="{% url 'seller_orders' %}" class="small" style="color: var(--clr-primary);">Lihat Semua →</a>
+    </div>
+
+    {% if recent_orders %}
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead style="background: var(--clr-gray-100);">
+            <tr>
+              <th class="py-2">ID Pesanan</th>
+              <th class="py-2">Pembeli</th>
+              <th class="py-2">Tanggal</th>
+              <th class="py-2">Status</th>
+              <th class="py-2">Total</th>
+              <th class="py-2">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in recent_orders %}
+            <tr>
+              <td class="py-3 fw-600">#{{ order.id }}</td>
+              <td class="py-3">
+                <div class="small">{{ order.user.email }}</div>
+              </td>
+              <td class="py-3 small">{{ order.created_at|date:"d M Y H:i" }}</td>
+              <td class="py-3">
+                <span class="badge" style="background: 
+                  {% if order.status == 'pending' %}#fbbf24
+                  {% elif order.status == 'confirmed' %}#10b981
+                  {% elif order.status == 'cancelled' %}#ef4444
+                  {% else %}#6b7280{% endif %};">
+                  {{ order.get_status_display|default:order.status }}
+                </span>
+              </td>
+              <td class="py-3 fw-600">Rp {{ order.total_price|floatformat:0 }}</td>
+              <td class="py-3">
+                <a href="{% url 'seller_order_detail' order.id %}" class="small btn-link" style="color: var(--clr-primary);">
+                  Lihat Detail
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="alert alert-info" role="alert">
+        <i class="bi bi-info-circle me-2"></i>Belum ada pesanan dalam 7 hari terakhir.
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="row g-3 mt-4">
+    <div class="col-md-4">
+      <a href="{% url 'seller_products' %}" class="card-custom p-4 text-decoration-none" style="display: block; transition: all 0.3s;">
+        <div class="d-flex align-items-center">
+          <div style="width: 50px; height: 50px; background: var(--clr-primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+            <i class="bi bi-box-seam" style="font-size: 1.5rem; color: var(--clr-primary);"></i>
+          </div>
+          <div>
+            <div class="fw-600" style="color: var(--clr-text);">Kelola Produk</div>
+            <div class="small text-muted">Edit, tambah, atau hapus produk</div>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-4">
+      <a href="{% url 'seller_orders' %}" class="card-custom p-4 text-decoration-none" style="display: block; transition: all 0.3s;">
+        <div class="d-flex align-items-center">
+          <div style="width: 50px; height: 50px; background: var(--clr-accent); opacity: 0.1; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+            <i class="bi bi-list-check" style="font-size: 1.5rem; color: var(--clr-accent);"></i>
+          </div>
+          <div>
+            <div class="fw-600" style="color: var(--clr-text);">Kelola Pesanan</div>
+            <div class="small text-muted">Lihat dan proses pesanan</div>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-4">
+      <a href="{% url 'seller_reviews' %}" class="card-custom p-4 text-decoration-none" style="display: block; transition: all 0.3s;">
+        <div class="d-flex align-items-center">
+          <div style="width: 50px; height: 50px; background: #fef3c7; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+            <i class="bi bi-chat-left-text" style="font-size: 1.5rem; color: #f59e0b;"></i>
+          </div>
+          <div>
+            <div class="fw-600" style="color: var(--clr-text);">Kelola Ulasan</div>
+            <div class="small text-muted">Moderasi dan lihat ulasan produk</div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .card-custom {
+    background: #fff;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--clr-gray-200);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    transition: all 0.3s ease;
+  }
+  
+  .card-custom:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  
+  .btn-link {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+  
+  .table tbody tr:hover {
+    background: var(--clr-gray-100);
+  }
+</style>
+{% endblock %}

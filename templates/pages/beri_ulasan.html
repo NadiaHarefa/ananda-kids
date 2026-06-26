@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Beri Ulasan{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card p-4 shadow-sm">
+        <h5 class="mb-1">Ulas Produk</h5>
+        <p class="text-muted small">Pesanan #{{ order.order_number }}</p>
+
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label class="form-label">Produk yang diulas</label>
+            <select name="product_id" class="form-select">
+              {% for item in order_items %}
+                <option value="{{ item.product.id }}">{{ item.product.name }} (Qty: {{ item.quantity }})</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Rating</label>
+            <div class="rating d-flex gap-1" id="rating-stars">
+              {% for i in "12345" %}
+                <button type="button" class="btn btn-outline-secondary btn-sm star" data-value="{{ forloop.counter }}">☆</button>
+              {% endfor %}
+              <input type="hidden" name="rating" id="rating-value" value="5">
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Komentar</label>
+            <textarea name="komentar" id="comment" class="form-control" rows="4" maxlength="500"></textarea>
+            <div class="text-end small text-muted"><span id="char-count">0</span>/500</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Upload Foto (maks 3)</label>
+            <input type="file" name="photo_1" accept="image/*" class="form-control mb-2">
+            <input type="file" name="photo_2" accept="image/*" class="form-control mb-2">
+            <input type="file" name="photo_3" accept="image/*" class="form-control">
+            <div id="preview" class="mt-2 d-flex gap-2 flex-wrap"></div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary" type="submit">Kirim Ulasan</button>
+            <a href="{% url 'order_detail' order.id %}" class="btn btn-outline-secondary">Batal</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function(){
+    const stars = document.querySelectorAll('.star');
+    const ratingInput = document.getElementById('rating-value');
+    stars.forEach(s => s.addEventListener('click', function(){
+      const val = this.getAttribute('data-value');
+      ratingInput.value = val;
+      stars.forEach(st => st.textContent = '☆');
+      for(let i=0;i<val;i++) stars[i].textContent = '★';
+    }));
+
+    const comment = document.getElementById('comment');
+    const count = document.getElementById('char-count');
+    comment.addEventListener('input', ()=>{ count.textContent = comment.value.length; });
+  });
+</script>
+
+{% endblock %}

@@ -1,0 +1,318 @@
+{% extends "base.html" %}
+{% block title %}Laporan Rating & Ulasan{% endblock %}
+
+{% block extra_css %}
+<style>
+  .stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  .stat-card.pending {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  }
+  .stat-card.approved {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  }
+  .stat-card h3 {
+    margin: 0.5rem 0 0;
+    font-size: 2rem;
+  }
+  .stat-card p {
+    margin: 0.5rem 0 0;
+    opacity: 0.9;
+    font-size: 0.9rem;
+  }
+  
+  .rating-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .rating-bar-fill {
+    background: linear-gradient(90deg, #ffc107, #ff9800);
+    height: 24px;
+    border-radius: 4px;
+    min-width: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  
+  .product-row {
+    border-bottom: 1px solid #e0e0e0;
+    padding: 1rem 0;
+  }
+  .product-row:hover {
+    background-color: #f9f9f9;
+  }
+  
+  .review-item {
+    background: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+    margin-bottom: 1rem;
+  }
+  
+  .rating-stars {
+    color: #ffc107;
+    font-size: 1.2rem;
+  }
+  
+  .badge-status {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+  }
+  .badge-approved {
+    background-color: #d4edda;
+    color: #155724;
+  }
+  .badge-pending {
+    background-color: #fff3cd;
+    color: #856404;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <!-- Header -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <h1 style="font-family:var(--font-display);font-weight:900;">📊 Laporan Rating & Ulasan</h1>
+    <a href="{% url 'admin_laporan' %}" class="btn btn-outline-primary">
+      <i class="bi bi-arrow-left me-2"></i>Kembali ke Laporan
+    </a>
+  </div>
+
+  <!-- Overall Statistics -->
+  <div class="row g-3 mb-5">
+    <div class="col-md-3">
+      <div class="stat-card">
+        <small style="opacity:0.9;">Total Ulasan</small>
+        <h3>{{ total_reviews }}</h3>
+        <p>Semua ulasan produk</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card approved">
+        <small style="opacity:0.9;">Disetujui</small>
+        <h3>{{ approved_reviews }}</h3>
+        <p>{{ approved_reviews|add:0 }} ditampilkan</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card pending">
+        <small style="opacity:0.9;">Menunggu</small>
+        <h3>{{ pending_reviews }}</h3>
+        <p>Perlu persetujuan admin</p>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+        <small style="opacity:0.9;">Rata-rata Rating</small>
+        <h3 style="font-size:1.8rem;">
+          <span class="rating-stars">{% for i in '12345' %}{% if forloop.counter <= avg_rating_overall %}★{% else %}☆{% endif %}{% endfor %}</span>
+        </h3>
+        <p>{{ avg_rating_overall }}/5.0</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rating Distribution -->
+  <div class="card mb-5">
+    <div class="card-header bg-light">
+      <h5 class="mb-0"><i class="bi bi-bar-chart me-2"></i>Distribusi Rating</h5>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          {% for star in "54321" %}
+            {% with rating_distribution|key:star as count %}
+              <div class="rating-bar">
+                <span style="min-width:30px;">
+                  <strong>{{ star }}⭐</strong>
+                </span>
+                <div class="rating-bar-fill" style="width:{% widthratio count total_reviews 500 %}px;">
+                  {{ count }}
+                </div>
+                <span style="color:#666;font-size:0.9rem;">{{ count }} ({% widthratio count total_reviews 100 %}%)</span>
+              </div>
+            {% endwith %}
+          {% endfor %}
+        </div>
+        <div class="col-md-6">
+          <div style="background:#f9f9f9;padding:1rem;border-radius:8px;text-align:center;">
+            <h6>Analisis Rating</h6>
+            {% with positive=rating_distribution.4|add:rating_distribution.5 %}
+            {% with negative=rating_distribution.1|add:rating_distribution.2 %}
+              <p style="margin-bottom:0.5rem;">
+                <strong style="color:#28a745;">{{ positive }}</strong> review positif (4-5⭐)
+              </p>
+              <p style="margin-bottom:0.5rem;">
+                <strong style="color:#ffc107;">{{ rating_distribution.3 }}</strong> review netral (3⭐)
+              </p>
+              <p style="margin-bottom:0;">
+                <strong style="color:#dc3545;">{{ negative }}</strong> review negatif (1-2⭐)
+              </p>
+            {% endwith %}
+            {% endwith %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters & Sort -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <form method="GET" class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Filter Status</label>
+          <select name="status" class="form-select">
+            <option value="all" {% if status_filter == 'all' %}selected{% endif %}>Semua Ulasan</option>
+            <option value="approved" {% if status_filter == 'approved' %}selected{% endif %}>Disetujui Saja</option>
+            <option value="pending" {% if status_filter == 'pending' %}selected{% endif %}>Menunggu Persetujuan</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Urutkan</label>
+          <select name="sort" class="form-select">
+            <option value="-avg_rating" {% if sort_by == '-avg_rating' %}selected{% endif %}>Rating Tertinggi</option>
+            <option value="avg_rating" {% if sort_by == 'avg_rating' %}selected{% endif %}>Rating Terendah</option>
+            <option value="-total_reviews" {% if sort_by == '-total_reviews' %}selected{% endif %}>Review Terbanyak</option>
+            <option value="name" {% if sort_by == 'name' %}selected{% endif %}>Nama Produk (A-Z)</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">&nbsp;</label>
+          <button type="submit" class="btn btn-primary w-100">
+            <i class="bi bi-funnel me-2"></i>Terapkan Filter
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Products with Ratings -->
+  <div class="card mb-5">
+    <div class="card-header bg-light">
+      <h5 class="mb-0"><i class="bi bi-box me-2"></i>Rating Produk</h5>
+    </div>
+    <div class="card-body" style="padding:0;">
+      {% if products %}
+        <div style="overflow-x:auto;">
+          <table class="table table-hover mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Produk</th>
+                <th style="text-align:center;">Rating</th>
+                <th style="text-align:center;">Total</th>
+                <th style="text-align:center;">Disetujui</th>
+                <th style="text-align:center;">Menunggu</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for product in products %}
+              <tr style="cursor:pointer;" onclick="document.location='?product_id={{ product.id }}';">
+                <td>
+                  <strong>{{ product.name }}</strong><br>
+                  <small style="color:#666;">SKU: {{ product.id }}</small>
+                </td>
+                <td style="text-align:center;vertical-align:middle;">
+                  <div style="font-size:1.2rem;">
+                    <span class="rating-stars">
+                      {% for i in "12345" %}
+                        {% if forloop.counter <= product.avg_rating %}★{% else %}☆{% endif %}
+                      {% endfor %}
+                    </span>
+                  </div>
+                  <small>{{ product.avg_rating }}/5.0</small>
+                </td>
+                <td style="text-align:center;vertical-align:middle;">
+                  <strong>{{ product.total_reviews }}</strong>
+                </td>
+                <td style="text-align:center;vertical-align:middle;">
+                  <span class="badge badge-approved">{{ product.approved_reviews }}</span>
+                </td>
+                <td style="text-align:center;vertical-align:middle;">
+                  <span class="badge badge-pending">{{ product.pending_reviews }}</span>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div style="text-align:center;padding:2rem;color:#999;">
+          <i class="bi bi-inbox" style="font-size:3rem;"></i>
+          <p>Tidak ada data rating untuk ditampilkan</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Recent Reviews -->
+  <div class="card">
+    <div class="card-header bg-light">
+      <h5 class="mb-0"><i class="bi bi-chat-dots me-2"></i>Ulasan Terbaru</h5>
+    </div>
+    <div class="card-body">
+      {% if detailed_reviews %}
+        {% for review in detailed_reviews %}
+        <div class="review-item">
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+              <strong style="font-size:1.1rem;">{{ review.product.name }}</strong><br>
+              <small style="color:#666;">Oleh {{ review.user.email }}</small>
+            </div>
+            <span class="badge-status {% if review.is_visible %}badge-approved{% else %}badge-pending{% endif %}">
+              {% if review.is_visible %}✓ Disetujui{% else %}⏳ Menunggu{% endif %}
+            </span>
+          </div>
+          
+          <div class="mb-2">
+            <span class="rating-stars">
+              {% for i in "12345" %}
+                {% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}
+              {% endfor %}
+            </span>
+            <small style="color:#666;margin-left:0.5rem;">{{ review.rating }}/5 - {{ review.created_at|date:"d M Y" }}</small>
+          </div>
+          
+          {% if review.komentar %}
+          <p style="margin-bottom:0.5rem;color:#333;">{{ review.komentar }}</p>
+          {% endif %}
+          
+          {% if review.photos.exists %}
+          <div style="margin-top:0.5rem;">
+            <small style="color:#999;">📷 {{ review.photos.count }} foto lampiran</small>
+          </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      {% else %}
+        <div style="text-align:center;padding:2rem;color:#999;">
+          <i class="bi bi-chat-left-text" style="font-size:2.5rem;"></i>
+          <p>Tidak ada ulasan untuk ditampilkan</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+// Helper untuk rating distribution chart
+function createRatingChart() {
+  // Optional: Integrate with Chart.js untuk visualisasi lebih baik
+}
+</script>
+{% endblock %}

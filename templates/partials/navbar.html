@@ -1,0 +1,424 @@
+{% load static %}
+
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNavbar"
+     style="background:rgba(255,248,240,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--clr-gray-200);font-family:var(--font-display);">
+
+    <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'home' %}">
+            <span class="brand-icon d-flex align-items-center justify-content-center rounded-circle">
+                <img src="{% static 'images/logo_ananda.png' %}"
+                     style="width:40px;height:40px;object-fit:contain;">
+            </span>
+
+            <span style="font-size:1.3rem;font-weight:900;color:var(--clr-text);">
+                Ananda <span style="color:var(--clr-primary);">Kids</span>
+            </span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 d-lg-none">
+
+            {% if request.user.is_authenticated and not request.user.is_staff and not request.user.is_seller %}
+
+            <a href="{% url 'cart' %}" class="position-relative" style="color:var(--clr-text);">
+
+                <i class="bi bi-bag" style="font-size:1.4rem;"></i>
+
+                {% if cart_count %}
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill"
+                      style="background:var(--clr-accent);font-size:.65rem;">
+                    {{ cart_count }}
+                </span>
+                {% endif %}
+
+            </a>
+
+            {% endif %}
+
+            <button class="navbar-toggler border-0 shadow-none"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMain">
+
+                <i class="bi bi-list"
+                   style="font-size:1.5rem;color:var(--clr-text);"></i>
+
+            </button>
+
+        </div>
+
+        <div class="collapse navbar-collapse" id="navbarMain">
+
+            <ul class="navbar-nav mx-auto gap-1">
+
+                <li class="nav-item">
+                    <a class="nav-link fw-700 px-3 py-2 rounded-pill"
+                       href="{% url 'home' %}">
+                        Beranda
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link fw-700 px-3 py-2 rounded-pill"
+                       href="{% url 'products' %}">
+                        Produk
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link fw-700 px-3 py-2 rounded-pill dropdown-toggle"
+                       href="#"
+                       data-bs-toggle="dropdown">
+
+                        Kategori
+
+                    </a>
+
+                    <ul class="dropdown-menu border-0 shadow">
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="{% url 'products' %}?category=bayi">
+                                Bayi
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="{% url 'products' %}?category=balita">
+                                Balita
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="{% url 'products' %}?category=anak">
+                                Anak
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+                <li class="nav-item">
+
+                    {% if user.is_seller %}
+
+                    <a class="nav-link fw-700 px-3 py-2 rounded-pill"
+                       href="{% url 'seller_dashboard' %}">
+                        Dasbor Penjual
+                    </a>
+
+                    {% elif user.is_staff %}
+
+                    <a class="nav-link fw-700 px-3 py-2 rounded-pill"
+                       href="{% url 'admin_dashboard' %}">
+                        Dasbor Admin
+                    </a>
+
+                    {% else %}
+
+                    <a class="nav-link fw-700 px-3 py-2 rounded-pill"
+                       href="{% url 'promo' %}">
+                        Promo
+                    </a>
+
+                    {% endif %}
+
+                </li>
+
+            </ul>
+
+            <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+
+                <form action="{% url 'products' %}" method="GET" class="d-none d-lg-flex">
+
+                    <div class="input-group">
+
+                        <input type="search"
+                               name="q"
+                               class="form-control"
+                               placeholder="Cari produk..."
+                               value="{{ request.GET.q|default:'' }}">
+
+                        <button class="btn"
+                                type="submit"
+                                style="background:var(--clr-primary);color:white;">
+
+                            <i class="bi bi-search"></i>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+                {% if not request.user.is_authenticated or "ananda" not in request.user.email.lower %}
+
+                <a href="{% url 'cart' %}"
+                   class="position-relative d-none d-lg-flex me-2">
+
+                    <i class="bi bi-bag" style="font-size:1.4rem;"></i>
+
+                    {% if cart_count %}
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill"
+                          style="background:var(--clr-accent);font-size:.65rem;">
+                        {{ cart_count }}
+                    </span>
+                    {% endif %}
+
+                </a>
+
+                {% endif %}
+
+                {% if user.is_authenticated %}
+
+<div class="dropdown me-2">
+
+    <button
+        class="btn position-relative rounded-circle d-flex align-items-center justify-content-center"
+        style="
+            width:46px;
+            height:46px;
+            background:var(--clr-primary-light);
+            border:none;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        "
+        onmouseover="this.style.transform='scale(1.08)'"
+        onmouseout="this.style.transform='scale(1)'"
+        data-bs-toggle="dropdown">
+
+        <i class="bi bi-bell-fill text-primary-custom" style="font-size:1.1rem; color: var(--clr-primary);"></i>
+
+        {% if unread_notifications %}
+        <span
+            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+            style="font-size:.65rem; transform: translate(-35%, 35%) !important; border: 2px solid #fff;">
+            {{ unread_notifications }}
+        </span>
+        {% endif %}
+
+    </button>
+
+    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg p-0 notification-menu"
+        style="
+            width: 380px;
+            max-height: 480px;
+            overflow-y: auto;
+            border-radius: 20px;
+            margin-top: 14px;
+            z-index: 99999;
+            border: 1px solid rgba(var(--clr-primary), 0.1);
+        ">
+
+        <li class="px-3 py-3 fw-bold d-flex align-items-center justify-content-between sticky-top"
+            style="
+                background: linear-gradient(135deg, var(--clr-primary-light) 0%, #fff8f0 100%);
+                color: var(--clr-primary);
+                border-bottom: 2px dashed rgba(var(--clr-primary), 0.15);
+            ">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-bell-fill animated-bell"></i>
+                <span style="letter-spacing: 0.3px; font-size: 1rem;">Notifikasi Baru</span>
+            </div>
+            {% if unread_notifications %}
+            <span class="badge rounded-pill px-2 py-1" style="background: var(--clr-primary); color: white; font-size: 0.7rem;">
+                {{ unread_notifications }} Baru
+            </span>
+            {% endif %}
+        </li>
+
+{% for notif in notifications %}
+<li>
+
+    <a href="{% url 'read_notification' notif.id %}"
+       class="dropdown-item py-3 px-3 d-flex gap-3 align-items-start text-decoration-none"
+       style="
+            white-space:normal;
+            transition:.2s;
+            border-left:4px solid transparent;
+            cursor:pointer;
+            {% if not notif.is_read %}
+                background:#fff9f2;
+            {% endif %}
+       "
+       onmouseover="this.style.backgroundColor='#fff7ef';this.style.borderLeftColor='var(--clr-primary)'"
+       onmouseout="this.style.backgroundColor='{% if not notif.is_read %}#fff9f2{% else %}transparent{% endif %}';this.style.borderLeftColor='transparent'">
+
+        <div class="d-flex align-items-center justify-content-center rounded-3 p-2"
+             style="width:54px;height:54px;background:#fff1e6;flex-shrink:0;border:1px solid #ffe3cc;">
+
+            <i class="bi bi-bag-heart-fill"
+               style="font-size:1.6rem;color:#ff9f1c;"></i>
+
+        </div>
+
+        <div class="flex-grow-1">
+
+            <div class="fw-bold"
+                 style="font-size:.9rem;color:#2b2d42;">
+
+                {{ notif.title }}
+
+            </div>
+
+            <div class="small text-muted mt-1">
+
+                {{ notif.message }}
+
+            </div>
+
+            <div class="small text-secondary mt-2">
+
+                <i class="bi bi-clock-history"></i>
+
+                {{ notif.created_at|date:"d M Y H:i" }}
+
+            </div>
+
+        </div>
+
+    </a>
+
+</li>
+
+{% if not forloop.last %}
+<li><hr class="dropdown-divider m-0"></li>
+{% endif %}
+
+{% empty %}
+
+<li>
+
+    <div class="text-center py-5">
+
+        <i class="bi bi-emoji-smile"
+           style="font-size:3rem;opacity:.3;"></i>
+
+        <div class="small text-muted mt-3">
+
+            Semua beres! Belum ada notifikasi.
+
+        </div>
+
+    </div>
+
+</li>
+
+{% endfor %}
+
+    </ul>
+</div>
+<div class="dropdown">
+
+                    <button class="btn d-flex align-items-center gap-2 px-3 py-2 rounded-pill"
+                            style="background:var(--clr-primary-light);border:none;"
+                            data-bs-toggle="dropdown">
+
+                        <i class="bi bi-person-circle"></i>
+
+                        <span>
+
+                            {{ user.full_name|default:user.email }}
+
+                        </span>
+
+                        <i class="bi bi-chevron-down"></i>
+
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 notification-menu">
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li>
+                            <a class="dropdown-item text-danger"
+                               href="{% url 'logout' %}">
+                                Keluar
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                {% else %}
+
+                <a href="{% url 'login' %}" class="btn btn-outline-primary-custom btn-sm">
+                    Masuk
+                </a>
+
+                <a href="{% url 'register' %}" class="btn btn-primary-custom btn-sm">
+                    Daftar
+                </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+<style>
+    #mainNavbar .nav-link:hover,
+    #mainNavbar .nav-link.active{
+        background:var(--clr-primary-light);
+        color:var(--clr-primary)!important;
+    }
+
+    .dropdown-item:hover{
+        background:var(--clr-primary-light);
+        color:var(--clr-primary);
+    }
+
+    /* ===== NOTIFIKASI CSS SYSTEM ===== */
+    #mainNavbar, #mainNavbar .container, #navbarMain{
+        overflow: visible !important;
+    }
+
+    .dropdown{
+        position: relative;
+    }
+
+    .dropdown-menu{
+        overflow: visible;
+        z-index: 99999;
+    }
+
+    /* Efek animasi lonceng bergoyang halus saat menu dibuka */
+    .animated-bell {
+        display: inline-block;
+        animation: ring 2s ease infinite;
+    }
+
+    @keyframes ring {
+        0% { transform: rotate(0); }
+        5% { transform: rotate(15deg); }
+        10% { transform: rotate(-15deg); }
+        15% { transform: rotate(10deg); }
+        20% { transform: rotate(-10deg); }
+        25% { transform: rotate(4deg); }
+        30% { transform: rotate(-4deg); }
+        35% { transform: rotate(0); }
+        100% { transform: rotate(0); }
+    }
+
+    /* Kustomisasi scrollbar dalam menu agar tetap minimalis & mulus */
+    .notification-menu::-webkit-scrollbar {
+        width: 6px;
+    }
+    .notification-menu::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .notification-menu::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+    }
+    .notification-menu::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 0, 0, 0.2);
+    }
+</style>
+</nav>

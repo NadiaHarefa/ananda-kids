@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Hapus Produk{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1>Hapus Produk</h1>
+  <p>Apakah Anda yakin ingin menghapus produk "{{ product.name }}"?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Hapus</button>
+    <a href="{% url 'seller_products' %}" class="btn btn-outline-secondary">Batal</a>
+  </form>
+</div>
+{% endblock %}

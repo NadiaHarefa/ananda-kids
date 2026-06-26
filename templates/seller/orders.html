@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Semua Pesanan - Seller{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <!-- Header -->
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+      <h1 class="mb-0">Semua Pesanan</h1>
+      <p class="text-muted small mt-1">
+        <a href="{% url 'seller_dashboard' %}" style="color: var(--clr-primary);">← Kembali ke Dashboard</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Filter Status -->
+  <div class="mb-4">
+    <form method="get" class="d-flex gap-2">
+      <select name="status" class="form-select" style="max-width: 200px;">
+        <option value="">Semua Status</option>
+        {% for status_code, status_label in status_choices %}
+          <option value="{{ status_code }}" {% if status_filter == status_code %}selected{% endif %}>
+            {{ status_label }}
+          </option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn-primary-custom" style="white-space: nowrap;">
+        <i class="bi bi-funnel me-2"></i>Filter
+      </button>
+    </form>
+  </div>
+
+  <!-- Orders Table -->
+  {% if orders %}
+  <div class="card-custom p-4">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead style="background: var(--clr-gray-100);">
+          <tr>
+            <th class="py-2">ID Pesanan</th>
+            <th class="py-2">Pembeli</th>
+            <th class="py-2">Tanggal</th>
+            <th class="py-2">Status</th>
+            <th class="py-2">Total</th>
+            <th class="py-2">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+          <tr>
+            <td class="py-3 fw-600">#{{ order.id }}</td>
+            <td class="py-3">
+              <div class="small">{{ order.user.email }}</div>
+            </td>
+            <td class="py-3 small">{{ order.created_at|date:"d M Y H:i" }}</td>
+            <td class="py-3">
+              <span class="badge" style="background: 
+                {% if order.status == 'pending' %}#fbbf24
+                {% elif order.status == 'confirmed' %}#10b981
+                {% elif order.status == 'cancelled' %}#ef4444
+                {% else %}#6b7280{% endif %};">
+                {{ order.get_status_display|default:order.status }}
+              </span>
+            </td>
+            <td class="py-3 fw-600">Rp {{ order.total_price|floatformat:0 }}</td>
+            <td class="py-3">
+              <a href="{% url 'seller_order_detail' order.id %}" class="small btn-link" style="color: var(--clr-primary);">
+                Lihat Detail
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% else %}
+  <div class="alert alert-info" role="alert">
+    <i class="bi bi-info-circle me-2"></i>Tidak ada pesanan dengan filter yang dipilih.
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

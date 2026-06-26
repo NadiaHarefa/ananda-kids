@@ -1,0 +1,416 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Dasbor Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* ===== GLOBAL & PLAYFUL BACKGROUND STYLE ===== */
+  body {
+    background-color: #f4f7f6;
+    background-image: 
+      /* Ornamen Awan & Mainan Anak Lembut di Latar Belakang */
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%23e1ecea' fill-opacity='0.4'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10-10-4.477-10-10z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* ===== HEADER BANNER MODERNISED (Gaya Gradasi Malam & Aksen Boneka) ===== */
+  .admin-header {
+    background: linear-gradient(135deg, #0b132b 0%, #1c2541 100%);
+    color: #fff; 
+    padding: 2.5rem; 
+    border-radius: 24px;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(11, 19, 43, 0.15);
+  }
+
+  .admin-header h1 {
+    color: #fff;
+  }
+
+  /* Elemen ilustrasi boneka/tas di pojok kanan banner */
+  .admin-header::after {
+    content: "🧸";
+    position: absolute;
+    right: 30px;
+    bottom: 15px;
+    font-size: 4.5rem;
+    opacity: 0.8;
+    filter: drop-shadow(2px 4px 6px rgb(255, 255, 255));
+    animation: floaty 4s ease-in-out infinite;
+  }
+
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(3deg); }
+  }
+
+  /* Notification Alert Banner di dalam Header */
+  .header-alert {
+    background: linear-gradient(90deg, #ffffff 0%, #fffdf9 100%);
+    border: none;
+    border-left: 5px solid #ff9f1c;
+    border-radius: 14px;
+    color: #f8f8f8;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(255, 249, 249, 0.05);
+  }
+
+  /* ===== NAVIGATION TABS (Desain Pil Putih Lembut) ===== */
+  .admin-nav {
+    display: flex; 
+    gap: 0.75rem; 
+    margin-bottom: 2.5rem; 
+    flex-wrap: wrap;
+    background: #ffffff;
+    padding: 0.75rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(251, 248, 248, 0.02);
+    border: 1px solid #edf2f4;
+  }
+  
+  .admin-nav a {
+    padding: 0.7rem 1.4rem; 
+    border-radius: 15px;
+    border: none;
+    background: transparent;
+    color: #4a5568;
+    text-decoration: none; 
+    font-weight: 700; 
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .admin-nav a i {
+    font-size: 1.1rem;
+  }
+
+  /* Active/Hover state tab navigasi */
+  .admin-nav a:hover, .admin-nav a.active-tab {
+    background: #e6f0fa; 
+    color: #023e8a;
+    transform: translateY(-2px);
+  }
+
+  /* ===== CARDS STATISTIK MAKIN EMPOP & JELAS (Gaya 2026) ===== */
+  .stat-card {
+    background: #ffffff; 
+    border-radius: 24px;
+    padding: 1.8rem 1.5rem; 
+    border: 1px solid #edf2f4;
+    text-align: left; 
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.02);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(2, 62, 138, 0.08);
+    border-color: #d2e4f1;
+  }
+  
+  .stat-number {
+    font-size: 2.3rem; 
+    font-weight: 900;
+    color: #023e8a; 
+    font-family: var(--font-display);
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+  
+  .stat-label {
+    font-size: .95rem; 
+    color: #6c757d;
+    font-weight: 600;
+    margin-top: .6rem;
+  }
+
+  /* Tambahan aksen icon dekoratif samar di dalam kotak statistik */
+  .stat-card::before {
+    content: "👚";
+    position: absolute;
+    right: 15px;
+    bottom: 10px;
+    font-size: 3rem;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .row .col-md-3:nth-child(2) .stat-card::before { content: "🧺"; }
+  .row .col-md-3:nth-child(3) .stat-card::before { content: "🧸"; }
+  .row .col-md-3:nth-child(4) .stat-card::before { content: "👦"; }
+  
+  /* ===== SECTION TITLE ACCENT ===== */
+  .section-title {
+    font-family: var(--font-display); 
+    font-weight: 800;
+    font-size: 1.4rem; 
+    margin: 2.5rem 0 1.2rem 0;
+    color: #1c2541;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  /* ===== MODERN ROUNDED TABLES ===== */
+  .table-container {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 0.5rem;
+    border: 1px solid #edf2f4;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.01);
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+
+  .admin-table {
+    width: 100%; 
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+  }
+  
+  .admin-table thead {
+    background: #f8f9fa;
+  }
+  
+  .admin-table th {
+    padding: 1.1rem 1.2rem; 
+    text-align: left; 
+    font-weight: 700;
+    color: #4a5568; 
+    font-family: var(--font-display);
+    font-size: .9rem;
+    border-bottom: 2px solid #edf2f4;
+  }
+  
+  .admin-table td {
+    padding: 1.1rem 1.2rem; 
+    border-bottom: 1px solid #f1f5f9;
+    font-size: .92rem;
+    color: #334155;
+    vertical-align: middle;
+  }
+  
+  .admin-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .admin-table tbody tr:hover {
+    background-color: #fafbfc;
+  }
+  
+  /* ===== BADGES & BUTTON RE-DESIGN ===== */
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: .35rem .9rem;
+    border-radius: 12px; 
+    font-size: .8rem;
+    font-weight: 700; 
+    font-family: var(--font-display);
+  }
+  
+  .status-pending { background: #fffbeb; color: #b45309; border: 1px solid #fef3c7; }
+  .status-confirmed { background: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; }
+  .status-processing { background: #e0e7ff; color: #4338ca; border: 1px solid #c7d2fe; }
+  .status-shipped { background: #ecfdf5; color: #047857; border: 1px solid #d1fae5; }
+  .status-completed { background: #f0fdf4; color: #15803d; border: 1px solid #dcfce7; }
+  .status-cancelled { background: #fef2f2; color: #b91c1c; border: 1px solid #fee2e2; }
+  
+  .action-btn {
+    padding: .5rem 1rem; 
+    border-radius: 12px;
+    border: none; 
+    cursor: pointer; 
+    font-size: .85rem;
+    font-weight: 700; 
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  
+  .btn-edit {
+    background: #e2eefc; 
+    color: #023e8a;
+  }
+  
+  .btn-edit:hover { 
+    background: #023e8a; 
+    color: #fff;
+    transform: scale(1.03);
+  }
+
+  /* ===== QUICK ACTIONS CARDS (Box Ceria) ===== */
+  .action-card-orange {
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%) !important;
+    border: 1px solid #fed7aa !important;
+    border-radius: 24px !important;
+    padding: 1.8rem !important;
+    box-shadow: 0 8px 20px rgba(217, 119, 6, 0.03);
+  }
+
+  .action-card-blue {
+    background: linear-gradient(135deg, #f0f7ff 0%, #e0f2fe 100%) !important;
+    border: 1px solid #bae6fd !important;
+    border-radius: 24px !important;
+    padding: 1.8rem !important;
+    box-shadow: 0 8px 20px rgba(2, 62, 138, 0.03);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="admin-header">
+    <h1 style="margin: 0; font-family: var(--font-display); font-weight: 900; letter-spacing: -0.5px; display: flex; align-items: center; gap: 12px;">
+      🚂 Dasbor Admin
+    </h1>
+    <p style="margin: .6rem 0 0 0; font-size: 1rem; opacity: 0.9; font-weight: 500;">
+      Selamat datang kembali, {{ user.full_name|default:user.email }}!
+    </p>
+    {% if unread_notifications_count %}
+    <div class="alert header-alert mt-4 mb-0 d-flex align-items-center justify-content-between py-3 px-4">
+      <div class="d-flex align-items-center gap-2">
+        <span style="font-size: 1.2rem;">✨</span>
+        <span><strong>{{ unread_notifications_count }} notifikasi baru</strong> menunggu tindakan Anda.</span>
+      </div>
+      <a href="#notifications" class="fw-bold text-decoration-none" style="color: #ff9f1c;">Lihat notifikasi →</a>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="admin-nav">
+    <a href="{% url 'admin_dashboard' %}" class="active-tab"><i class="bi bi-grid-1x2-fill"></i> Dasbor</a>
+    <a href="{% url 'admin_products' %}"><i class="bi bi-box-seam-fill"></i> Produk</a>
+    <a href="{% url 'admin_orders' %}"><i class="bi bi-card-checklist"></i> Pesanan</a>
+    <a href="{% url 'admin_reviews' %}"><i class="bi bi-star-fill"></i> Review ({{ pending_reviews }})</a>
+    <a href="{% url 'admin_suggestions' %}"><i class="bi bi-chat-heart-fill"></i> Saran ({{ pending_suggestions }})</a>
+    <a href="{% url 'admin_laporan_rating' %}"><i class="bi bi-bar-chart-line-fill"></i> Rating & Ulasan</a>
+    <a href="{% url 'admin_laporan' %}"><i class="bi bi-pie-chart-fill"></i> Laporan</a>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-3">
+      <div class="stat-card">
+        <div class="stat-number">Rp{{ revenue_today|intcomma }}</div>
+        <div class="stat-label">Pendapatan Hari Ini</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card">
+        <div class="stat-number">{{ orders_today_count }}</div>
+        <div class="stat-label">Pesanan Hari Ini</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card">
+        <div class="stat-number">{{ total_products }}</div>
+        <div class="stat-label">Total Produk</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="stat-card">
+        <div class="stat-number">{{ total_users }}</div>
+        <div class="stat-label">Total User</div>
+      </div>
+    </div>
+  </div>
+
+  {% if best_products %}
+  <div class="section-title">📊 Produk Terlaris <span style="font-size: 0.9rem; font-weight: 500; color:#6c757d;">(30 hari terakhir)</span></div>
+  <div class="table-container">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Produk</th>
+          <th>Terjual</th>
+          <th>Total Penjualan</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in best_products %}
+        <tr>
+          <td><strong style="color:#1c2541;">{{ product.product__name }}</strong></td>
+          <td><span class="badge bg-light text-dark p-2" style="border-radius:8px;">{{ product.total_qty }} pcs</span></td>
+          <td class="fw-bold" style="color: #023e8a;">Rp{{ product.total_revenue|intcomma }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  <div class="section-title">📦 Pesanan Terbaru</div>
+  <div class="table-container">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Nomor Pesanan</th>
+          <th>Customer</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Tanggal</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in recent_orders %}
+        <tr>
+          <td><span style="color: #023e8a; font-weight: 800;">#{{ order.order_number }}</span></td>
+          <td class="text-muted">{{ order.user.email }}</td>
+          <td class="fw-bold">Rp{{ order.total_price|intcomma }}</td>
+          <td>
+            <span class="status-badge status-{{ order.status }}">
+              {{ order.get_status_display }}
+            </span>
+          </td>
+          <td class="text-secondary">{{ order.created_at|date:"d M Y" }}</td>
+          <td>
+            <a href="{% url 'admin_orders' %}?status={{ order.status }}" class="action-btn btn-edit">
+              <i class="bi bi-pencil-square"></i> Edit
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">⚡ Aksi Cepat</div>
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="action-card-blue">
+        <h6 style="color: #023e8a; margin: 0 0 0.8rem 0; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
+          ⭐ Review Tertunda
+        </h6>
+        <p style="margin: 0 0 1.2rem 0; color: #4a5568; font-size: 0.95rem;">
+          Ada sekitar <strong>{{ pending_reviews }}</strong> ulasan dari bunda yang menunggu persetujuan tampil.
+        </p>
+        <a href="{% url 'admin_reviews' %}" class="btn text-white" style="background: #023e8a; padding: .6rem 1.2rem; border-radius: 14px; font-weight: 600; font-size: .85rem; display: inline-flex; align-items: center; gap: 6px;">
+          Lihat Review <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="action-card-orange">
+        <h6 style="color: #b45309; margin: 0 0 0.8rem 0; font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
+          💡 Saran Customer
+        </h6>
+        <p style="margin: 0 0 1.2rem 0; color: #f9f9f9; font-size: 0.95rem;">
+          Ada <strong>{{ pending_suggestions }}</strong> pesan kotak saran masuk dari pelanggan di Purbalingga.
+        </p>
+        <a href="{% url 'admin_suggestions' %}" class="btn text-white" style="background: #d97706; padding: .6rem 1.2rem; border-radius: 14px; font-weight: 600; font-size: .85rem; display: inline-flex; align-items: center; gap: 6px;">
+          Lihat Saran <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
